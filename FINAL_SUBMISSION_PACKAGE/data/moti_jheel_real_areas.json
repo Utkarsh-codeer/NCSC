@@ -1,0 +1,129 @@
+{
+  "metadata": {
+    "project": "JalDrishti \u2014 Real Satellite Water Extraction",
+    "satellite": "Sentinel-2 MSI Level-2A (ESA Copernicus)",
+    "band_green": "B03 (560 nm, 10m)",
+    "band_nir": "B08 (842 nm, 10m)",
+    "ndwi_formula": "(B03 - B08) / (B03 + B08) > 0.0",
+    "spatial_resolution_m": 10,
+    "pixel_area_m2": 100.0,
+    "location": {
+      "name": "Moti Jheel, Kanpur",
+      "lat": 26.4761,
+      "lon": 80.3141
+    },
+    "generated_at": "2026-09-01T22:10:14.191292"
+  },
+  "annual_measurements": {
+    "2016": {
+      "year": 2016,
+      "max_water_area_m2": 37500.0,
+      "water_pixel_count": 375,
+      "scene_id": "S2A_MSIL2A_20161128T052152_R062_T44RMQ_20210415T032048",
+      "scene_date": "2016-11-28",
+      "cloud_cover_pct": 0.06,
+      "mask_file": "moti_jheel_ndwi_2016_2016-11-28.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2017": {
+      "year": 2017,
+      "max_water_area_m2": 33400.0,
+      "water_pixel_count": 334,
+      "scene_id": "S2B_MSIL2A_20171128T052139_R062_T44RMQ_20201014T224244",
+      "scene_date": "2017-11-28",
+      "cloud_cover_pct": 0.08,
+      "mask_file": "moti_jheel_ndwi_2017_2017-11-28.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2018": {
+      "year": 2018,
+      "max_water_area_m2": 38400.0,
+      "water_pixel_count": 384,
+      "scene_id": "S2A_MSIL2A_20181125T051121_R019_T44RMQ_20201008T213107",
+      "scene_date": "2018-11-25",
+      "cloud_cover_pct": 0.16,
+      "mask_file": "moti_jheel_ndwi_2018_2018-11-25.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2019": {
+      "year": 2019,
+      "max_water_area_m2": 27400.0,
+      "water_pixel_count": 274,
+      "scene_id": "S2B_MSIL2A_20191115T051049_R019_T44RMQ_20201003T164736",
+      "scene_date": "2019-11-15",
+      "cloud_cover_pct": 0.46,
+      "mask_file": "moti_jheel_ndwi_2019_2019-11-15.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2020": {
+      "year": 2020,
+      "max_water_area_m2": 39300.0,
+      "water_pixel_count": 393,
+      "scene_id": "S2B_MSIL2A_20201122T052119_R062_T44RMQ_20210421T032051",
+      "scene_date": "2020-11-22",
+      "cloud_cover_pct": 0.1,
+      "mask_file": "moti_jheel_ndwi_2020_2020-11-22.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2021": {
+      "year": 2021,
+      "max_water_area_m2": 42000.0,
+      "water_pixel_count": 420,
+      "scene_id": "S2A_MSIL2A_20211122T052121_R062_T44RMQ_20211122T191728",
+      "scene_date": "2021-11-22",
+      "cloud_cover_pct": 0.15,
+      "mask_file": "moti_jheel_ndwi_2021_2021-11-22.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2022": {
+      "year": 2022,
+      "max_water_area_m2": 50100.0,
+      "water_pixel_count": 501,
+      "scene_id": "S2B_MSIL2A_20221122T052119_R062_T44RMQ_20221122T183745",
+      "scene_date": "2022-11-22",
+      "cloud_cover_pct": 0.0,
+      "mask_file": "moti_jheel_ndwi_2022_2022-11-22.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2023": {
+      "year": 2023,
+      "max_water_area_m2": 50900.0,
+      "water_pixel_count": 509,
+      "scene_id": "S2B_MSIL2A_20231124T051119_R019_T44RMQ_20231124T084557",
+      "scene_date": "2023-11-24",
+      "cloud_cover_pct": 0.02,
+      "mask_file": "moti_jheel_ndwi_2023_2023-11-24.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2024": {
+      "year": 2024,
+      "max_water_area_m2": 54600.0,
+      "water_pixel_count": 546,
+      "scene_id": "S2B_MSIL2A_20241128T051059_R019_T44RMQ_20241128T072335",
+      "scene_date": "2024-11-28",
+      "cloud_cover_pct": 0.0,
+      "mask_file": "moti_jheel_ndwi_2024_2024-11-28.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2025": {
+      "year": 2025,
+      "max_water_area_m2": 56500.0,
+      "water_pixel_count": 565,
+      "scene_id": "S2C_MSIL2A_20251128T051201_R019_T44RMQ_20251128T101117",
+      "scene_date": "2025-11-28",
+      "cloud_cover_pct": 0.0,
+      "mask_file": "moti_jheel_ndwi_2025_2025-11-28.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    },
+    "2026": {
+      "year": 2026,
+      "max_water_area_m2": 172000.0,
+      "water_pixel_count": 1720,
+      "scene_id": "S2B_MSIL2A_20260624T051649_R062_T44RMQ_20260624T090105",
+      "scene_date": "2026-06-24",
+      "cloud_cover_pct": 14.37,
+      "mask_file": "moti_jheel_ndwi_2026_2026-06-24.png",
+      "status": "MEASURED_SENTINEL2_REAL"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "audit_metadata": {
+    "project": "JalDrishti",
+    "version_in_init": "2.0.0",
+    "target_site": {
+      "name": "Moti Jheel",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "country": "India",
+      "lat": 26.4761,
+      "lon": 80.3141,
+      "utm_crs": "EPSG:32644"
+    },
+    "audit_date": "2026-12-27"
+  },
+  "capabilities": {
+    "sentinel2_stac_ndwi_extraction": "IMPLEMENTED AND VERIFIED",
+    "nasa_power_rainfall_retrieval": "IMPLEMENTED AND VERIFIED",
+    "osm_overpass_boundary": "PARTIALLY IMPLEMENTED",
+    "mann_kendall_test": "IMPLEMENTED AND VERIFIED",
+    "sens_slope_estimator": "IMPLEMENTED AND VERIFIED",
+    "rainfall_correlation": "IMPLEMENTED AND VERIFIED",
+    "future_ols_projections": "IMPLEMENTED BUT UNVALIDATED",
+    "mndwi_and_awei_sh": "IMPLEMENTED AND VERIFIED",
+    "qa60_and_scl_cloud_masking": "IMPLEMENTED AND VERIFIED",
+    "random_forest_classifier": "PARTIALLY IMPLEMENTED",
+    "yolov8_segmentation": "IMPLEMENTED BUT UNVALIDATED",
+    "ground_truth_gpx_utm": "IMPLEMENTED AND VERIFIED",
+    "iks_interview_analyzer": "PARTIALLY IMPLEMENTED",
+    "config_yaml_loader": "PARTIALLY IMPLEMENTED",
+    "google_earth_engine": "NOT FOUND",
+    "landsat_and_jrc_gsw": "NOT FOUND",
+    "ndvi_and_ndbi": "NOT FOUND",
+    "temperature_and_humidity": "NOT FOUND",
+    "seasonal_mann_kendall_and_changepoint": "NOT FOUND"
+  },
+  "datasets": [
+    {
+      "name": "ESA Copernicus Sentinel-2 L2A (Planetary Computer STAC)",
+      "files": ["data/raw/moti_jheel_real_areas.csv", "data/raw/moti_jheel_real_areas.json"],
+      "masks_dir": "data/ndwi_masks/",
+      "mask_count": 11,
+      "years_covered": "2016-2026 (2026-06-24 excluded as flood anomaly in analysis)",
+      "bands_used": ["B03", "B08"],
+      "resolution_m": 10
+    },
+    {
+      "name": "NASA POWER MERRA-2 PRECTOTCORR",
+      "files": ["data/raw/kanpur_real_monsoon_rainfall.csv", "data/raw/kanpur_real_monsoon_rainfall.json"],
+      "years_covered": "2016-2025 measured, 2026 mean-imputed (818.79 mm)",
+      "variable": "PRECTOTCORR (JJAS total mm)"
+    },
+    {
+      "name": "Moti Jheel Boundary GPX (Synthetic Ellipse Fallback)",
+      "files": ["data/ground_truth/moti_jheel_perimeter.gpx", "data/ground_truth/moti_jheel_osm_data.json"],
+      "osm_elements_found": 0,
+      "fallback_geometry": "60-point ellipse, 600m x 105m, bearing 45 deg, area 49156.08 m2"
+    },
+    {
+      "name": "IKS Elder Interviews (Template)",
+      "files": ["data/interviews/iks_interviews.csv", "data/raw/community_interviews_template.csv"],
+      "rows": 10,
+      "verified_field_data": false
+    }
+  ],
+  "models": [
+    {
+      "name": "NDWI Threshold Baseline",
+      "file": "jaldrishti/models/ndwi_baseline.py",
+      "status": "IMPLEMENTED AND VERIFIED",
+      "used_in_production_pipeline": true
+    },
+    {
+      "name": "MultiSpectralRandomForest",
+      "file": "jaldrishti/models/random_forest_classifier.py",
+      "status": "PARTIALLY IMPLEMENTED",
+      "used_in_production_pipeline": false,
+      "trained": false
+    },
+    {
+      "name": "YOLOv8s-Seg",
+      "file": "models/jaldrishti_90plus_precision_model.pt",
+      "status": "IMPLEMENTED BUT UNVALIDATED",
+      "used_in_production_pipeline": false,
+      "classes": {"0": "water_body"},
+      "trained_in": "Google Colab (/content/jaldrishti_high_precision_dataset/dataset.yaml)",
+      "checkpoint_metrics": {
+        "box_precision": 0.80778,
+        "box_recall": 0.61606,
+        "box_map50": 0.70778,
+        "box_map50_95": 0.47014,
+        "mask_precision": 0.79963,
+        "mask_recall": 0.57173,
+        "mask_map50": 0.63986,
+        "mask_map50_95": 0.31314
+      }
+    }
+  ],
+  "scripts": [
+    "fetch_real_rainfall.py",
+    "fetch_lake_boundary_osm.py",
+    "fetch_real_water_areas.py",
+    "run_real_data_analysis.py",
+    "generate_scientific_charts.py",
+    "jaldrishti_complete_run.py",
+    "generate_results_hub.py",
+    "fetch_all_real_data_and_run.py"
+  ],
+  "tests": {
+    "framework": "unittest",
+    "files": ["tests/test_ground_truth.py", "tests/test_spectral_indices.py", "tests/test_statistics.py"],
+    "total_tests": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "verified_statistical_outputs": {
+    "source": "outputs/reports/REAL_DATA_ANALYSIS.json",
+    "n_years": 11,
+    "mann_kendall": {
+      "trend": "increasing",
+      "z_score": 3.5810951431430054,
+      "p_value": 0.0003421570184669598,
+      "tau": 0.8545454545454545,
+      "s_statistic": 47,
+      "is_significant": true
+    },
+    "sens_slope_m2_per_yr": 2700.0,
+    "rainfall_correlation": {
+      "pearson_r": -0.3267086834657443,
+      "pearson_p": 0.3267789285985759,
+      "spearman_rho": -0.19090909090909092,
+      "r_squared": 0.10673856385191989,
+      "decoupling_detected": true
+    }
+  },
+  "outputs": {
+    "reports": [
+      "outputs/reports/REAL_DATA_ANALYSIS.json",
+      "outputs/reports/MOTI_JHEEL_CIVIC_ACTION_DOSSIER.md",
+      "outputs/reports/MOTI_JHEEL_PREVENTION_AND_PRECAUTION_GUIDE.md",
+      "JALDRISHTI_AUDIT_AND_DOCUMENTATION.md"
+    ],
+    "charts": [
+      "outputs/charts/1_rainfall_decoupling_trend.png",
+      "outputs/charts/3_future_extinction_forecast.png",
+      "outputs/charts/4_community_iks_drivers.png"
+    ],
+    "packages": ["FINAL_SUBMISSION_PACKAGE/", "RESULTS/"]
+  }
+}
+

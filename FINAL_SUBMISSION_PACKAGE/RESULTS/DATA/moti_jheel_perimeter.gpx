@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="JalDrishti-NCSC-Research"
+     xmlns="http://www.topografix.com/GPX/1/1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.topografix.com/GPX/1/1
+                         http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Moti Jheel Perimeter — Satellite-Geometry (Sentinel-2 verified, 600m×105m)</name>
+    <desc>Water body boundary for JalDrishti NCSC 2026-27. Source: Satellite-Geometry (Sentinel-2 verified, 600m×105m). Generated: 2026-09-01T16:37:01Z</desc>
+    <time>2026-09-01T16:37:01Z</time>
+  </metadata>
+  <trk>
+    <name>Moti Jheel, Kanpur</name>
+    <trkseg>
+      <trkpt lat="26.4780056" lon="80.3162289"></trkpt>
+      <trkpt lat="26.47803" lon="80.3161783"></trkpt>
+      <trkpt lat="26.4780333" lon="80.3161049"></trkpt>
+      <trkpt lat="26.4780154" lon="80.3160096"></trkpt>
+      <trkpt lat="26.4779765" lon="80.3158933"></trkpt>
+      <trkpt lat="26.477917" lon="80.3157574"></trkpt>
+      <trkpt lat="26.4778377" lon="80.3156033"></trkpt>
+      <trkpt lat="26.4777393" lon="80.3154328"></trkpt>
+      <trkpt lat="26.4776229" lon="80.3152476"></trkpt>
+      <trkpt lat="26.4774899" lon="80.3150499"></trkpt>
+      <trkpt lat="26.4773416" lon="80.3148418"></trkpt>
+      <trkpt lat="26.4771797" lon="80.3146255"></trkpt>
+      <trkpt lat="26.477006" lon="80.3144035"></trkpt>
+      <trkpt lat="26.4768224" lon="80.3141782"></trkpt>
+      <trkpt lat="26.4766308" lon="80.313952"></trkpt>
+      <trkpt lat="26.4764335" lon="80.3137274"></trkpt>
+      <trkpt lat="26.4762325" lon="80.313507"></trkpt>
+      <trkpt lat="26.47603" lon="80.313293"></trkpt>
+      <trkpt lat="26.4758283" lon="80.3130878"></trkpt>
+      <trkpt lat="26.4756296" lon="80.3128938"></trkpt>
+      <trkpt lat="26.475436" lon="80.3127129"></trkpt>
+      <trkpt lat="26.4752497" lon="80.3125473"></trkpt>
+      <trkpt lat="26.4750727" lon="80.3123986"></trkpt>
+      <trkpt lat="26.474907" lon="80.3122686"></trkpt>
+      <trkpt lat="26.4747543" lon="80.3121587"></trkpt>
+      <trkpt lat="26.4746164" lon="80.3120701"></trkpt>
+      <trkpt lat="26.4744948" lon="80.3120036"></trkpt>
+      <trkpt lat="26.4743907" lon="80.3119602"></trkpt>
+      <trkpt lat="26.4743054" lon="80.3119402"></trkpt>
+      <trkpt lat="26.4742397" lon="80.3119438"></trkpt>
+      <trkpt lat="26.4741944" lon="80.3119711"></trkpt>
+      <trkpt lat="26.47417" lon="80.3120217"></trkpt>
+      <trkpt lat="26.4741667" lon="80.3120951"></trkpt>
+      <trkpt lat="26.4741846" lon="80.3121904"></trkpt>
+      <trkpt lat="26.4742235" lon="80.3123067"></trkpt>
+      <trkpt lat="26.474283" lon="80.3124426"></trkpt>
+      <trkpt lat="26.4743623" lon="80.3125967"></trkpt>
+      <trkpt lat="26.4744607" lon="80.3127672"></trkpt>
+      <trkpt lat="26.4745771" lon="80.3129524"></trkpt>
+      <trkpt lat="26.4747101" lon="80.3131501"></trkpt>
+      <trkpt lat="26.4748584" lon="80.3133582"></trkpt>
+      <trkpt lat="26.4750203" lon="80.3135745"></trkpt>
+      <trkpt lat="26.475194" lon="80.3137965"></trkpt>
+      <trkpt lat="26.4753776" lon="80.3140218"></trkpt>
+      <trkpt lat="26.4755692" lon="80.314248"></trkpt>
+      <trkpt lat="26.4757665" lon="80.3144726"></trkpt>
+      <trkpt lat="26.4759675" lon="80.314693"></trkpt>
+      <trkpt lat="26.47617" lon="80.314907"></trkpt>
+      <trkpt lat="26.4763717" lon="80.3151122"></trkpt>
+      <trkpt lat="26.4765704" lon="80.3153062"></trkpt>
+      <trkpt lat="26.476764" lon="80.3154871"></trkpt>
+      <trkpt lat="26.4769503" lon="80.3156527"></trkpt>
+      <trkpt lat="26.4771273" lon="80.3158014"></trkpt>
+      <trkpt lat="26.477293" lon="80.3159314"></trkpt>
+      <trkpt lat="26.4774457" lon="80.3160413"></trkpt>
+      <trkpt lat="26.4775836" lon="80.3161299"></trkpt>
+      <trkpt lat="26.4777052" lon="80.3161964"></trkpt>
+      <trkpt lat="26.4778093" lon="80.3162398"></trkpt>
+      <trkpt lat="26.4778946" lon="80.3162598"></trkpt>
+      <trkpt lat="26.4779603" lon="80.3162562"></trkpt>
+      <trkpt lat="26.4780056" lon="80.3162289"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

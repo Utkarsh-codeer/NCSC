@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "project": "JalDrishti \u2014 Real Rainfall Retrieval",
+    "api": "NASA POWER API (https://power.larc.nasa.gov)",
+    "location": {
+      "lat": 26.4761,
+      "lon": 80.3141,
+      "name": "Kanpur, UP"
+    },
+    "parameter": "PRECTOTCORR (Precipitation Corrected)",
+    "unit": "mm (accumulated over JJAS monsoon window)",
+    "generated_at": "2026-09-01T22:06:51.675789"
+  },
+  "annual_monsoon_totals": {
+    "2016": {
+      "year": 2016,
+      "jjas_total_mm": 730.92,
+      "monthly_breakdown_mm": {
+        "month_6": 106.5,
+        "month_7": 333.25,
+        "month_8": 219.17,
+        "month_9": 72.0
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2017": {
+      "year": 2017,
+      "jjas_total_mm": 806.46,
+      "monthly_breakdown_mm": {
+        "month_6": 95.1,
+        "month_7": 344.1,
+        "month_8": 280.86,
+        "month_9": 86.4
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2018": {
+      "year": 2018,
+      "jjas_total_mm": 1088.74,
+      "monthly_breakdown_mm": {
+        "month_6": 76.2,
+        "month_7": 414.47,
+        "month_8": 442.37,
+        "month_9": 155.7
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2019": {
+      "year": 2019,
+      "jjas_total_mm": 967.6,
+      "monthly_breakdown_mm": {
+        "month_6": 43.8,
+        "month_7": 401.76,
+        "month_8": 243.04,
+        "month_9": 279.0
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2020": {
+      "year": 2020,
+      "jjas_total_mm": 700.43,
+      "monthly_breakdown_mm": {
+        "month_6": 124.8,
+        "month_7": 262.26,
+        "month_8": 237.77,
+        "month_9": 75.6
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2021": {
+      "year": 2021,
+      "jjas_total_mm": 854.08,
+      "monthly_breakdown_mm": {
+        "month_6": 143.7,
+        "month_7": 288.61,
+        "month_8": 203.67,
+        "month_9": 218.1
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2022": {
+      "year": 2022,
+      "jjas_total_mm": 707.85,
+      "monthly_breakdown_mm": {
+        "month_6": 54.0,
+        "month_7": 191.89,
+        "month_8": 194.06,
+        "month_9": 267.9
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2023": {
+      "year": 2023,
+      "jjas_total_mm": 711.53,
+      "monthly_breakdown_mm": {
+        "month_6": 118.5,
+        "month_7": 215.14,
+        "month_8": 201.19,
+        "month_9": 176.7
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2024": {
+      "year": 2024,
+      "jjas_total_mm": 712.57,
+      "monthly_breakdown_mm": {
+        "month_6": 75.3,
+        "month_7": 192.2,
+        "month_8": 274.97,
+        "month_9": 170.1
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2025": {
+      "year": 2025,
+      "jjas_total_mm": 907.69,
+      "monthly_breakdown_mm": {
+        "month_6": 123.0,
+        "month_7": 258.23,
+        "month_8": 333.56,
+        "month_9": 192.9
+      },
+      "status": "MEASURED_NASA_POWER"
+    },
+    "2026": {
+      "year": 2026,
+      "jjas_total_mm": 818.79,
+      "monthly_breakdown_mm": {},
+      "status": "PROJECTED_MEAN_2026"
+    }
+  }
+}

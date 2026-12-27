@@ -1,0 +1,89 @@
+# JalDrishti Production Configuration (v2.1.0)
+# Site: Moti Jheel, Kanpur Nagar, Uttar Pradesh, India
+
+project:
+  name: "JalDrishti"
+  focal_theme: "Understanding Ecosystem for Health & Well-being"
+  version: "2.1.0"
+  random_seed: 42
+
+site:
+  name: "Moti Jheel (Twin Reservoirs)"
+  district: "Kanpur Nagar"
+  state: "Uttar Pradesh"
+  country: "India"
+  latitude: 26.4761
+  longitude: 80.3141
+  osm_way_ids:
+    - 33099232  # South compartment
+    - 33099233  # North compartment
+  basin_buffer_m: 10.0
+  riparian_buffer_m: 250.0
+  coordinates:
+    - [80.3080, 26.4710]
+    - [80.3200, 26.4710]
+    - [80.3200, 26.4810]
+    - [80.3080, 26.4810]
+    - [80.3080, 26.4710]
+
+remote_sensing:
+  start_date: "2016-01-01"
+  end_date: "2026-12-31"
+  max_cloud_percentage: 25
+  min_clear_pixel_fraction: 0.90
+  satellite_collection: "sentinel-2-l2a"
+  stac_endpoint: "https://planetarycomputer.microsoft.com/api/stac/v1"
+  pixel_resolution_m: 10
+  pixel_area_m2: 100
+  cloud_mask_method: "SCL"
+  pre_monsoon_months: [3, 4, 5]
+  post_monsoon_months: [10, 11, 12]
+
+spectral_indices:
+  ndwi_threshold: 0.0
+  mndwi_threshold: 0.0
+  awei_sh_threshold: 0.0
+  ndvi_threshold: 0.25
+  ndbi_threshold: 0.0
+
+machine_learning:
+  random_forest:
+    n_estimators: 100
+    min_samples_split: 5
+    features:
+      - "B02"
+      - "B03"
+      - "B04"
+      - "B08"
+      - "B11"
+      - "B12"
+      - "NDWI"
+      - "MNDWI"
+      - "AWEI_sh"
+      - "NDVI"
+      - "NDBI"
+    train_test_split: 0.30
+    class_labels:
+      0: "non_water"
+      1: "water"
+  yolo_segmentation:
+    enabled_for_highres: true
+    model_variant: "models/jaldrishti_90plus_precision_model.pt"
+    input_size: 640
+    batch_size: 16
+    epochs: 60
+    confidence_threshold: 0.25
+    target_classes:
+      0: "water_body"
+
+statistics:
+  alpha: 0.05
+  aggregation: "seasonal_median"
+  monsoon_months: [6, 7, 8, 9]
+  decoupling_r_threshold: 0.35
+
+ground_truth:
+  acceptable_error_pct: 15.0
+  target_crs: "EPSG:32644"
+  gpx_path: "data/ground_truth/moti_jheel_perimeter.gpx"
+  geojson_path: "data/ground_truth/moti_jheel_osm_boundary.geojson"

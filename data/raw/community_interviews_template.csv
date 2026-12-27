@@ -1,0 +1,9 @@
+respondent_id,age,residency_years,historical_persistence,traditional_uses,perceived_shrinkage,suspected_cause,traditional_practices_recalled
+RESP_01,68,50,perennial,drinking;irrigation;puja;cattle,severe,catchment_blocked,Annual community cleaning before Diwali (Shramdaan)
+RESP_02,72,60,perennial,irrigation;puja;cattle,severe,encroachment,Desilting done by panchayat every 3 years
+RESP_03,58,35,perennial,cattle;irrigation;washing,moderate,siltation,Natural drainage channels brought fresh rainwater from northern fields
+RESP_04,65,45,perennial,irrigation;puja;bathing,severe,catchment_blocked,Road construction in 2018 blocked the feeder nallah
+RESP_05,61,40,perennial,cattle;irrigation,moderate,encroachment,Boundary was 50 meters wider on the eastern side
+RESP_06,75,65,perennial,drinking;puja;cattle,severe,catchment_blocked,Ancient talab was connected to two smaller recharge ponds
+RESP_07,54,30,seasonal,irrigation;washing,moderate,siltation,Clay silt accumulated over 15 years without dredging
+RESP_08,70,55,perennial,puja;cattle;irrigation,severe,encroachment,Houses and shops built over the old feeder stream

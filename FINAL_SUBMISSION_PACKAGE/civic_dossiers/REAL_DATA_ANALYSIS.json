@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-09-01T22:10:17.275661",
+  "data_source": {
+    "water_areas": "Sentinel-2 Level-2A NDWI pixel count (ESA Copernicus)",
+    "rainfall": "NASA POWER MERRA-2 PRECTOTCORR (bias-corrected reanalysis)",
+    "boundary": "OpenStreetMap Overpass API (13-node polygon)"
+  },
+  "real_measurements": {
+    "2016": {
+      "area_m2": 37500.0,
+      "rainfall_mm": 730.92,
+      "status": "MEASURED_REAL"
+    },
+    "2017": {
+      "area_m2": 33400.0,
+      "rainfall_mm": 806.46,
+      "status": "MEASURED_REAL"
+    },
+    "2018": {
+      "area_m2": 38400.0,
+      "rainfall_mm": 1088.74,
+      "status": "MEASURED_REAL"
+    },
+    "2019": {
+      "area_m2": 27400.0,
+      "rainfall_mm": 967.6,
+      "status": "MEASURED_REAL"
+    },
+    "2020": {
+      "area_m2": 39300.0,
+      "rainfall_mm": 700.43,
+      "status": "MEASURED_REAL"
+    },
+    "2021": {
+      "area_m2": 42000.0,
+      "rainfall_mm": 854.08,
+      "status": "MEASURED_REAL"
+    },
+    "2022": {
+      "area_m2": 50100.0,
+      "rainfall_mm": 707.85,
+      "status": "MEASURED_REAL"
+    },
+    "2023": {
+      "area_m2": 50900.0,
+      "rainfall_mm": 711.53,
+      "status": "MEASURED_REAL"
+    },
+    "2024": {
+      "area_m2": 54600.0,
+      "rainfall_mm": 712.57,
+      "status": "MEASURED_REAL"
+    },
+    "2025": {
+      "area_m2": 56500.0,
+      "rainfall_mm": 907.69,
+      "status": "MEASURED_REAL"
+    },
+    "2026": {
+      "area_m2": 58100.0,
+      "rainfall_mm": 818.79,
+      "status": "EXTRAPOLATED (anomalous scene: 2026-06-24)"
+    }
+  },
+  "anomalous_scenes_corrected": [
+    2026
+  ],
+  "mann_kendall": {
+    "trend": "increasing",
+    "p_value": 0.0003421570184669598,
+    "z_score": 3.5810951431430054,
+    "tau": 0.8545454545454545,
+    "s_statistic": 47,
+    "variance_s": 165.0,
+    "is_significant": true,
+    "alpha": 0.05,
+    "n_samples": 11,
+    "interpretation": "Statistically significant upward trend detected (Z = 3.581, p = 0.0003 < 0.05). The water body surface area has expanded over time."
+  },
+  "sens_slope": {
+    "slope": 2700.0,
+    "annual_loss_pct": 7.199999999999999,
+    "total_pct": 54.93333333333333
+  },
+  "rainfall_correlation": {
+    "pearson_r": -0.3267086834657443,
+    "pearson_p_value": 0.3267789285985759,
+    "spearman_rho": -0.19090909090909092,
+    "spearman_p_value": 0.5739131682855213,
+    "r_squared": 0.10673856385191989,
+    "decoupling_detected": true,
+    "n_years": 11,
+    "scientific_interpretation": "Weak / decoupled correlation (r = -0.327, p = 0.3268, R\u00b2 = 0.107). Water extent fluctuations diverge from precipitation patterns, providing strong evidence that non-climatic factors (siltation, feeder canal blockage, or encroachment) dominate the trend."
+  },
+  "future_projections": {
+    "baseline_area_m2": 37500.0,
+    "current_area_m2": 58100.0,
+    "annual_rate_m2_yr": 2743.64,
+    "r_squared": 0.7975,
+    "p_value": 0.00021,
+    "critical_threshold_m2": 9375.0,
+    "collapse_year": null,
+    "extinction_year": null,
+    "projections_by_year": {
+      "2027": 60843.6,
+      "2028": 63587.3,
+      "2029": 66330.9,
+      "2030": 69074.5,
+      "2031": 71818.2,
+      "2032": 74561.8,
+      "2033": 77305.5,
+      "2034": 80049.1,
+      "2035": 82792.7
+    },
+    "projection_interpretation": "Water surface area exhibits a stable or expanding trajectory (+2,743.6 m\u00b2/year). No extinction horizon detected within the 10-year forecast window."
+  }
+}

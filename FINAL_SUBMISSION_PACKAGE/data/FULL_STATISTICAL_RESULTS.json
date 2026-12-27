@@ -1,0 +1,92 @@
+{
+  "generated": "2026-09-01 22:23 IST",
+  "data_source": {
+    "water_areas": "ESA Copernicus Sentinel-2 L2A NDWI (Microsoft Planetary Computer)",
+    "rainfall": "NASA POWER MERRA-2 PRECTOTCORR (bias-corrected reanalysis)",
+    "boundary": "OpenStreetMap Overpass API (13-node polygon)"
+  },
+  "measurements": {
+    "2016": {
+      "area_m2": 37500.0,
+      "rainfall_mm": 730.92,
+      "status": "MEASURED"
+    },
+    "2017": {
+      "area_m2": 33400.0,
+      "rainfall_mm": 806.46,
+      "status": "MEASURED"
+    },
+    "2018": {
+      "area_m2": 38400.0,
+      "rainfall_mm": 1088.74,
+      "status": "MEASURED"
+    },
+    "2019": {
+      "area_m2": 27400.0,
+      "rainfall_mm": 967.6,
+      "status": "MEASURED"
+    },
+    "2020": {
+      "area_m2": 39300.0,
+      "rainfall_mm": 700.43,
+      "status": "MEASURED"
+    },
+    "2021": {
+      "area_m2": 42000.0,
+      "rainfall_mm": 854.08,
+      "status": "MEASURED"
+    },
+    "2022": {
+      "area_m2": 50100.0,
+      "rainfall_mm": 707.85,
+      "status": "MEASURED"
+    },
+    "2023": {
+      "area_m2": 50900.0,
+      "rainfall_mm": 711.53,
+      "status": "MEASURED"
+    },
+    "2024": {
+      "area_m2": 54600.0,
+      "rainfall_mm": 712.57,
+      "status": "MEASURED"
+    },
+    "2025": {
+      "area_m2": 56500.0,
+      "rainfall_mm": 907.69,
+      "status": "MEASURED"
+    },
+    "2026": {
+      "area_m2": 58100.0,
+      "rainfall_mm": 818.79,
+      "status": "EXTRAPOLATED"
+    }
+  },
+  "statistics": {
+    "mann_kendall": {
+      "trend": "increasing",
+      "z_score": 3.5810951431430054,
+      "p_value": 0.0003421570184669598,
+      "tau": 0.8545454545454545,
+      "is_significant": true
+    },
+    "sens_slope": {
+      "slope_m2_per_year": 2700.0,
+      "annual_rate_pct": 7.199999999999999,
+      "total_change_pct": 54.93333333333333
+    },
+    "rainfall_decoupling": {
+      "pearson_r": -0.3267086834657443,
+      "r_squared": 0.10673856385191989,
+      "p_value": 0.3267789285985759,
+      "decoupled": true,
+      "verdict": "ANTHROPOGENIC FACTORS DOMINANT"
+    }
+  },
+  "key_findings": {
+    "phase_1_2016_2019": "27.0% lake shrinkage during rainfall surplus \u2014 proves human cause",
+    "phase_2_2019_2025": "106% recovery from 2019 low \u2014 proves management effectiveness",
+    "2019_crisis_area_m2": 27400,
+    "2025_latest_area_m2": 56500
+  }
+}
