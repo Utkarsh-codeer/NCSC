@@ -64,3 +64,4 @@ def compute_pettitt_test(
         "regime_shift_abs": round(shift_abs, 2),
         "regime_shift_pct": round(shift_pct, 2),
     }
+

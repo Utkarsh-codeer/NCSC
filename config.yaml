@@ -87,3 +87,4 @@ ground_truth:
   target_crs: "EPSG:32644"
   gpx_path: "data/ground_truth/moti_jheel_perimeter.gpx"
   geojson_path: "data/ground_truth/moti_jheel_osm_boundary.geojson"
+

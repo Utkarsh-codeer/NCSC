@@ -1,32 +1,29 @@
 # JALDRISHTI (जल-दृष्टि — "Water Vision")
-### AI-Assisted Multiscale Satellite & Field Monitoring, Predictive Health Assessment, and Societal Action Dossier for Local Water Bodies
+### Multi-Spectral Satellite, Meteorological & Non-Parametric Statistical Monitoring of Moti Jheel, Kanpur
 
-[![NCSC 2026-2027](https://img.shields.io/badge/NCSC-2026--2027-blue.svg)](https://n-csc.in/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python: 3.11](https://img.shields.io/badge/Python-3.11-brightgreen.svg)]()
-[![100% Free & Open Source](https://img.shields.io/badge/FOSS-100%25-orange.svg)]()
-
-> **National Children's Science Congress (NCSC) 2026–2027**  
-> **Focal Theme**: Science and Innovation for Sustainability  
-> **Primary Sub-Theme**: Sub-Theme 3 — Water: Harvesting, Harnessing, Recycling & Conservation  
-> **Secondary Sub-Theme**: Sub-Theme 5 — Application of Indian Knowledge Systems for Sustainability  
-> **Target Category**: Senior (14–17 Years / Class 9–11)
 
 ---
 
 ## 1. Executive Summary
 
-Local water bodies across India (village ponds, tanks, baolis, johads, and tals) are disappearing at an alarming rate due to unrecorded siltation, illegal boundary encroachment, and severance of feeder channels. When communities or local panchayats seek restoration funding or judicial protection (*Hinch Lal Tiwari vs. Kamala Devi, 2001*), they lack **objective, continuous, long-term historical records**.
+**JalDrishti** is an open-source environmental remote-sensing and statistical analysis pipeline investigating surface-water dynamics and surrounding urban land-cover pressures at **Moti Jheel, Kanpur, Uttar Pradesh, India** ($26.4761^\circ\text{N}, 80.3141^\circ\text{E}$; UTM Zone 44N / `EPSG:32644`) across **2016–2026**.
 
-**JalDrishti** bridges this gap with a 100% free and open-source (₹0 cost) environmental intelligence system that:
-1. **Reconstructs a 10-Year Satellite Time-Series (2016–2026)** using multi-spectral Copernicus Sentinel-2 (10m) and Landsat (30m) data.
-2. **Implements a Dual-AI Multiscale Framework**:
-   - *Macro-Scale*: Supervised Multi-Spectral Random Forest on GEE exploiting Shortwave-Infrared (B11) and Near-Infrared (B8) water physics.
-   - *Micro-Scale*: High-resolution YOLOv8-Seg instance segmentation for micro-shoreline delineation and threat detection on aerial/drone imagery.
-3. **Applies Non-Parametric Statistics**: Mann-Kendall monotonic trend tests, Sen's slope rate ($\text{m}^2/\text{year}$), and IMD gridded rainfall decoupling analysis.
-4. **Integrates Empirical Ground-Truthing**: GPS perimeter walks projected to metric UTM grids with Shoelace polygon calculations.
-5. **Preserves Indian Knowledge Systems (IKS)**: Structured elder oral history interviews to map historical catchments and community conservation traditions.
-6. **Generates Civic Action Dossiers**: Automated restoration action plans submitted directly to local Gram Panchayats and Urban Local Bodies.
+The production pipeline implements:
+1. **Authoritative Polygon-Clipped Water Extraction (`fetch_real_water_areas.py`)**:
+   - Retrieves **ESA Copernicus Sentinel-2 Level-2A** Bottom-of-Atmosphere (BOA) bands (`B02`, `B03`, `B04`, `B08`, `B11`, `B12`, `SCL`) via **Microsoft Planetary Computer STAC**.
+   - Harmonizes ESA Processing Baseline $\ge 04.00$ (`-0.1` reflectance offset) with earlier baselines (`02.xx`), applies pixel-level `SCL` cloud/shadow/nodata masking, and builds **multi-scene seasonal median composites** for **Pre-Monsoon (MAM)** and **Post-Monsoon (OND)** across 2016–2026.
+   - Clips strictly to the **OpenStreetMap twin-reservoir polygons** (`way 33099232` South compartment, `way 33099233` North compartment; combined `54,420.9 m²`) plus a `10 m` shoreline buffer, and tracks `NDVI` / `NDBI` in a `250 m` riparian buffer ring.
+   - Evaluates **NDWI** (McFeeters, 1996), **MNDWI** (Xu, 2006), and shadow-eliminated **AWEI_sh** (Feyisa et al., 2014).
+2. **Cross-Sensor & Reference Validation**:
+   - Compares Sentinel-2 measurements against **JRC Global Surface Water (`jrc-gsw`)** and **USGS Landsat Collection 2 Level-2 (`landsat-c2-l2`)** post-monsoon scenes.
+3. **Meteorological Coupling (`fetch_real_rainfall.py`)**:
+   - Fetches **NASA POWER MERRA-2** monthly precipitation (`PRECTOTCORR`), 2 m air temperature (`T2M`), and relative humidity (`RH2M`) for 2016–2026.
+4. **Non-Parametric Trend, Change-Point & Multivariate Statistics (`jaldrishti/statistics/`)**:
+   - Original & **Hamed-Rao (1998) autocorrelation-modified Mann-Kendall**, **Seasonal Mann-Kendall** (Hirsch et al., 1982), **Sen's slope estimator**, **Pettitt (1979) change-point detection**, Pearson/Spearman climate coupling, multiple OLS climate regression, and basin-bounded trajectory modeling.
+5. **Machine Learning Evaluation (`evaluate_ml_models.py`)**:
+   - Temporal holdout evaluation (Train: 2016–2021, Test: 2022–2026) of `MultiSpectralRandomForest` (11 features) and real-world Moti Jheel RGB inference evaluation of `YOLOv8s-Seg`.
 
 ---
 
@@ -34,106 +31,61 @@ Local water bodies across India (village ponds, tanks, baolis, johads, and tals)
 
 ```
 NCSC/
-├── README.md                            # Comprehensive project overview
-├── LICENSE                              # Open-source MIT License
-├── requirements.txt                     # 100% Free & Open-Source Python dependencies
-├── config.yaml                          # Centralized site coordinates & algorithm thresholds
-├── setup_env.sh                         # Automated environment setup script
-│
-├── docs/                                # Synchronized Documentation Suite
-│   ├── PRD.md                           # Product Requirements Document (v2.0)
-│   ├── TECHNICAL_SPECIFICATION.md       # Full mathematical & technical specification (v2.0)
-│   ├── ARCHITECTURE.md                  # Modular system architecture & dataflow diagrams
-│   ├── TRACEABILITY_MATRIX.md           # PRD Requirement -> Code -> Verification mapping
-│   ├── MODEL_CARD.md                    # Formal model documentation (Random Forest & YOLO)
-│   ├── NCSC_DEFENSIBILITY_AND_VIVA_GUIDE.md # Student defense preparation & jury Q&A
-│   ├── DATA_DICTIONARY.md               # Input & processed data schemas
-│   └── SOCIETAL_IMPACT_FRAMEWORK.md     # Panchayat action & replication framework
+├── config.yaml                          # Centralized site, STAC, index, ML & statistical config
+├── requirements.txt                     # Verified Python dependencies
+├── setup_env.sh                         # Virtual environment & test verification script
+├── fetch_lake_boundary_osm.py           # Overpass API twin-reservoir boundary (GeoJSON + GPX)
+├── fetch_real_rainfall.py               # NASA POWER MERRA-2 meteorology fetcher
+├── fetch_real_water_areas.py            # Polygon-clipped Sentinel-2 + JRC GSW + Landsat pipeline
+├── evaluate_ml_models.py                # Random Forest & YOLOv8s-Seg empirical benchmark
+├── run_real_data_analysis.py            # Statistical, change-point & reporting pipeline
+├── generate_scientific_charts.py        # 300 DPI publication-grade figures
+├── jaldrishti_complete_run.py           # Submission package PDF & figure compiler
+├── generate_results_hub.py              # Master RESULTS/ hub compiler
+├── fetch_all_real_data_and_run.py       # End-to-end orchestrator
 │
 ├── jaldrishti/                          # Core Python Package
-│   ├── config.py                        # YAML configuration dataclass parser
-│   ├── preprocessing/                   # Cloud masking & spectral index calculation (NDWI, MNDWI)
-│   ├── models/                          # Baseline, Multi-Spectral RF, and YOLOv8-Seg evaluator
-│   ├── statistics/                      # Mann-Kendall, Sen's slope, and rainfall correlation
-│   ├── validation/                      # Ground-truth GPS comparison & multi-model benchmarking
-│   ├── community_iks/                   # Qualitative elder interview coding engine
-│   └── reporting/                       # Automated Civic Action Dossier generator
+│   ├── config.py                        # Typed YAML config dataclasses
+│   ├── preprocessing/                   # Radiometric harmonization, SCL/QA60 masks, spectral indices
+│   ├── models/                          # NDWI baseline, Random Forest, YOLOv8 evaluation
+│   ├── statistics/                      # Mann-Kendall, Hamed-Rao, Seasonal MK, Pettitt, Sen, OLS
+│   ├── validation/                      # UTM polygon geometry & multi-model comparison (IoU, Kappa)
+│   ├── community_iks/                   # Qualitative survey parser (awaiting primary field data)
+│   └── reporting/                       # Data-driven diagnostic & dossier generators
 │
-├── gee/                                 # Google Earth Engine JavaScript Modules
-│   ├── 01_data_collection.js            # Sentinel-2 filtering & QA60 cloud masking
-│   ├── 02_spectral_indices.js           # NDWI, MNDWI, AWEI_sh calculation
-│   ├── 03_random_forest_classification.js # Supervised 50-tree Random Forest classifier
-│   └── 04_export_timeseries.js          # Multi-year area extraction & CSV export
+├── data/
+│   ├── ground_truth/                    # OSM GeoJSON & dual-track GPX vector boundary
+│   ├── raw/                             # Seasonal Sentinel-2 & NASA POWER CSV/JSON tables
+│   ├── processed/                       # Cached .npz band composites & cross-sensor validation JSON
+│   ├── ndwi_masks/                      # Diagnostic RGB + water-mask PNGs
+│   └── interviews/                      # Template survey placeholders (excluded from claims)
 │
-├── data/                                # Data Assets
-│   ├── raw/                             # Sample rainfall, interview, and GPX templates
-│   ├── processed/                       # Processed time-series tables
-│   ├── ground_truth/                    # Field GPS perimeter tracks
-│   └── interviews/                      # Anonymized qualitative survey logs
-│
-├── outputs/                             # Generated Maps, Charts, and Civic Dossiers
-└── tests/                               # Automated Verification Test Suite
-    ├── test_spectral_indices.py         # Unit tests for NDWI / MNDWI
-    ├── test_statistics.py               # Unit tests for Mann-Kendall & Sen's slope
-    └── test_ground_truth.py             # Unit tests for UTM polygon area & error
+├── models/
+│   └── jaldrishti_90plus_precision_model.pt  # Colab-trained YOLOv8s-Seg checkpoint
+├── outputs/                             # Verified JSON reports, Markdown dossiers & PNG charts
+└── tests/                               # 24 automated pytest/unittest verification tests
 ```
 
 ---
 
-## 3. Quickstart & Execution Guide
+## 3. Quickstart & Reproduction
 
-### Step 1: Clone Repository & Setup Virtual Environment
 ```bash
-git clone https://github.com/your-username/jaldrishti.git
-cd jaldrishti
+# 1. Setup environment and run tests
 ./setup_env.sh
-```
 
-### Step 2: Configure Target Water Body
-Edit `config.yaml` with your local site's bounding coordinates (minimum width $\ge 120\text{--}150\text{ meters}$):
-```yaml
-site:
-  name: "Moti Jheel / Local Talab"
-  district: "Prayagraj"
-  state: "Uttar Pradesh"
-  coordinates:
-    - [81.8300, 25.4500]
-    - [81.8380, 25.4500]
-    - [81.8380, 25.4560]
-    - [81.8300, 25.4560]
-    - [81.8300, 25.4500]
-```
+# 2. Run offline analysis + ML evaluation + chart compilation from cached real composites
+./venv/bin/python evaluate_ml_models.py
+./venv/bin/python run_real_data_analysis.py
+./venv/bin/python generate_scientific_charts.py
 
-### Step 3: Run Automated Verification Tests
-```bash
-python3 -m unittest discover -s tests -p "test_*.py"
+# 3. Re-fetch all remote satellite/meteorology data and execute full pipeline
+./venv/bin/python fetch_all_real_data_and_run.py
 ```
 
 ---
 
-## 4. Hardware & Open-Source Cost Analysis
-
-| Component | Tool / Data Source | License | Incremental Cost | Execution Environment |
-| :--- | :--- | :--- | :--- | :--- |
-| **Satellite Imagery** | Copernicus Sentinel-2 L2A | Open Access Policy | **₹0** | Google Earth Engine Cloud |
-| **Geospatial Processing** | GEE Python API / GeoPandas | Apache 2.0 / BSD | **₹0** | MacBook Pro 2017 CPU / GEE |
-| **Core Remote Sensing ML**| Supervised Random Forest | BSD (scikit-learn) | **₹0** | Local CPU (< 5 sec run) |
-| **High-Res Vision AI** | YOLOv8-Seg (Ultralytics) | AGPL-3.0 | **₹0** | Local CPU (Inference) / Free Colab |
-| **Meteorological Data** | IMD Gridded Rainfall Data | Open Data (data.gov.in) | **₹0** | Local Python Script |
-| **Field Ground-Truthing** | Open GPX Tracker on Mobile | Open Source / Freeware | **₹0** | Existing Student Smartphone |
-| **Total Project Cost** | — | — | **₹0 (Target $\le ₹500$)** | — |
-
----
-
-## 5. NCSC Evaluation Alignment
-
-* **Originality of Concept**: Unifies multi-spectral remote sensing with deep-learning instance segmentation and traditional IKS oral histories into a single automated pipeline.
-* **Scientific Methodology**: Replaces subjective visual guesswork with non-parametric Mann-Kendall trend testing, Sen's slope rates, and empirical ground-truth error quantification ($\le 15\%$).
-* **Relevance to Theme**: Direct solution for *Sub-Theme 3 (Water Conservation)* and *Sub-Theme 5 (Indian Knowledge Systems)*.
-* **Societal Usefulness**: Generates actionable, legally defensible dossiers under Supreme Court mandates (*Hinch Lal Tiwari*) for Gram Panchayats and Urban Local Bodies.
-
----
-
-## 6. Citation & Legal Notice
-All satellite imagery © European Space Agency (ESA) Copernicus Program.  
-JalDrishti is licensed under the **MIT License**.
+## 4. Scientific Integrity & Limitations
+- OpenStreetMap vectors (`ways 33099232, 33099233`) serve as the spatial basin mask; no physical field DGPS walk or bathymetry has been conducted.
+- Community interview files in `data/interviews/` are template placeholders and are excluded from empirical claims.
+- `YOLOv8s-Seg` weights (`models/jaldrishti_90plus_precision_model.pt`) were trained externally in Google Colab on single-class `water_body` tiles and are evaluated explicitly against multi-spectral `AWEI_sh` on Moti Jheel RGB crops.

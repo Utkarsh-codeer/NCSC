@@ -32,6 +32,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import aiohttp
 import fsspec
 import numpy as np
 import planetary_computer as pc
@@ -144,7 +145,10 @@ def _get_item_transform(item, asset_key: str) -> Tuple[float, float, float, floa
         return float(tf[0]), float(tf[2]), float(tf[4]), float(tf[5])
     # Fallback via GeoTIFF tags if STAC proj:transform absent
     href = pc.sign(item.assets[asset_key].href)
-    with fsspec.open(href, "rb") as f:
+    with fsspec.open(
+        href, "rb", block_size=262144,
+        client_kwargs={"timeout": aiohttp.ClientTimeout(total=30)},
+    ) as f:
         with tifffile.TiffFile(f) as tif:
             gt = tif.geotiff_metadata
             scale = gt["ModelPixelScale"]
@@ -171,7 +175,10 @@ def _read_s2_band_on_grid(args) -> Tuple[str, np.ndarray]:
         r1_20 = int(np.ceil((oy - (grid["gy1"] - grid["ny"] * 10.0)) / step))
 
     href = pc.sign(item.assets[key].href)
-    with fsspec.open(href, "rb") as f:
+    with fsspec.open(
+        href, "rb", block_size=262144,
+        client_kwargs={"timeout": aiohttp.ClientTimeout(total=30)},
+    ) as f:
         with tifffile.TiffFile(f) as tif:
             z = zarr.open(tif.aszarr(level=0), mode="r")
             if not is_20m:
@@ -382,7 +389,10 @@ def evaluate_jrc_and_landsat(catalog, bbox: List[float], grid: Dict[str, Any], s
         jrc_arrays = {}
         for key in ["occurrence", "seasonality", "recurrence", "extent"]:
             href = pc.sign(jrc_it.assets[key].href)
-            with fsspec.open(href, "rb") as f:
+            with fsspec.open(
+                href, "rb", block_size=262144,
+                client_kwargs={"timeout": aiohttp.ClientTimeout(total=30)},
+            ) as f:
                 with tifffile.TiffFile(f) as tif:
                     gt = tif.geotiff_metadata
                     ox_deg, oy_deg = float(gt["ModelTiepoint"][3]), float(gt["ModelTiepoint"][4])
@@ -439,7 +449,10 @@ def evaluate_jrc_and_landsat(catalog, bbox: List[float], grid: Dict[str, Any], s
 
             def _read_ls(key):
                 href = pc.sign(ls_it.assets[key].href)
-                with fsspec.open(href, "rb") as f:
+                with fsspec.open(
+                    href, "rb", block_size=262144,
+                    client_kwargs={"timeout": aiohttp.ClientTimeout(total=30)},
+                ) as f:
                     with tifffile.TiffFile(f) as tif:
                         z = zarr.open(tif.aszarr(level=0), mode="r")
                         sub = np.array(z[r0:r1, c0:c1])

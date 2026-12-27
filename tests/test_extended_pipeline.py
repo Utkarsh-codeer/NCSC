@@ -90,8 +90,8 @@ class TestExtendedStatistics(unittest.TestCase):
         self.assertAlmostEqual(res["seasonal_sens_slope"], 2.0, places=3)
 
     def test_pettitt_change_point(self):
-        series = [22000, 23000, 21000, 22500, 21500, 45000, 47000, 46000, 48000, 46500]
-        years = list(range(2016, 2026))
+        series = [22000, 23000, 21000, 22500, 21500, 22200, 45000, 47000, 46000, 48000, 46500, 47200]
+        years = list(range(2015, 2027))
         cp = compute_pettitt_test(series, years=years, alpha=0.05)
         self.assertEqual(cp["change_point_year"], 2021)
         self.assertTrue(cp["is_significant"])

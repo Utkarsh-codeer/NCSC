@@ -52,8 +52,18 @@ def analyze_iks_interviews(csv_path: Union[str, Path]) -> Dict[str, Any]:
                 uses_list.append(item.strip().lower())
     uses_series = pd.Series(uses_list).value_counts().to_dict()
 
+    # Check whether verifiable consent records exist alongside the interview CSV
+    consent_file = path.parent / "consent_records.md"
+    verified_field_data = bool(consent_file.is_file() and consent_file.stat().st_size > 0)
+
     return {
         "total_respondents": total_respondents,
+        "verified_field_data": verified_field_data,
+        "provenance_note": (
+            "Verified field survey with consent records."
+            if verified_field_data
+            else "UNVERIFIED / TEMPLATE DATA (no consent_records.md found; excluded from scientific claims)."
+        ),
         "average_age_years": round(avg_age, 1),
         "average_residency_years": round(avg_residency, 1),
         "perceived_shrinkage_distribution": shrinkage_dist,
