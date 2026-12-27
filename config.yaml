@@ -57,11 +57,6 @@ machine_learning:
       - "B08"
       - "B11"
       - "B12"
-      - "NDWI"
-      - "MNDWI"
-      - "AWEI_sh"
-      - "NDVI"
-      - "NDBI"
     train_test_split: 0.30
     class_labels:
       0: "non_water"

@@ -1,0 +1,57 @@
+{
+  "jrc_gsw": {
+    "jrc_tile_id": "80E_30Nv1_3_2020",
+    "basin_extent_m2": 23200.0,
+    "basin_permanent_occ50_m2": 5600.0,
+    "basin_max_occurrence_pct": 65,
+    "basin_mean_occurrence_pct": 12.82,
+    "basin_max_seasonality_months": 12
+  },
+  "landsat_cross_sensor": [
+    {
+      "year": 2022,
+      "landsat_scene_id": "LC08_L2SP_144042_20221202_02_T1",
+      "landsat_date": "2022-12-02",
+      "landsat_mndwi_m2": 44800.0,
+      "landsat_ndwi_m2": 18000.0,
+      "sentinel2_mndwi_m2": 44800.0,
+      "abs_diff_m2": 0.0
+    },
+    {
+      "year": 2023,
+      "landsat_scene_id": "LE07_L2SP_144042_20231212_02_T1",
+      "landsat_date": "2023-12-12",
+      "landsat_mndwi_m2": 64300.0,
+      "landsat_ndwi_m2": 28700.0,
+      "sentinel2_mndwi_m2": 57100.0,
+      "abs_diff_m2": 7200.0
+    },
+    {
+      "year": 2024,
+      "landsat_scene_id": "LC09_L2SP_144042_20241113_02_T1",
+      "landsat_date": "2024-11-13",
+      "landsat_mndwi_m2": 47800.0,
+      "landsat_ndwi_m2": 34200.0,
+      "sentinel2_mndwi_m2": 53900.0,
+      "abs_diff_m2": 6100.0
+    },
+    {
+      "year": 2025,
+      "landsat_scene_id": "LC09_L2SP_144042_20251015_02_T1",
+      "landsat_date": "2025-10-15",
+      "landsat_mndwi_m2": 46000.0,
+      "landsat_ndwi_m2": 27900.0,
+      "sentinel2_mndwi_m2": 50500.0,
+      "abs_diff_m2": 4500.0
+    },
+    {
+      "year": 2026,
+      "landsat_scene_id": "LC08_L2SP_144042_20261026_02_T1",
+      "landsat_date": "2026-10-26",
+      "landsat_mndwi_m2": 37600.0,
+      "landsat_ndwi_m2": 18000.0,
+      "sentinel2_mndwi_m2": 44000.0,
+      "abs_diff_m2": 6400.0
+    }
+  ]
+}

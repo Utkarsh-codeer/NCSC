@@ -36,6 +36,9 @@ def generate_comprehensive_restoration_guide(
     current_area = float(projection_data.get("current_area_m2", 0.0))
     pct_change = ((current_area - baseline_area) / baseline_area * 100.0) if baseline_area > 0 else 0.0
 
+    mk_note = "Statistically significant trend (p < 0.05)." if p_val < 0.05 else "Not statistically significant (p >= 0.05)."
+    rain_note = "Decoupled from same-year monsoon precipitation." if rainfall_data.get("decoupling_detected") else "Coupled with monsoon precipitation."
+
     md = [
         "# JalDrishti: Water Body Forensic Diagnostics & Conservation Blueprint",
         f"**Target Site**: {site_name} | **District**: {district}, {state} ({coords})",
@@ -45,10 +48,10 @@ def generate_comprehensive_restoration_guide(
         "## PART 1: Observed Hydrological Trajectory & Climate Coupling",
         "| Scientific Metric | Observed Value | Empirical Interpretation |",
         "| :--- | :--- | :--- |",
-        f"| **Mann-Kendall Monotonic Trend** | **{trend_dir}** ($Z = {z_score:+.3f}, p = {p_val:.4f}$) | {'Statistically significant trend ($p < 0.05$).' if p_val < 0.05 else 'Not statistically significant ($p \\ge 0.05$).'} |",
+        f"| **Mann-Kendall Monotonic Trend** | **{trend_dir}** ($Z = {z_score:+.3f}, p = {p_val:.4f}$) | {mk_note} |",
         f"| **Sen's Slope Rate** | **{slope:+,.1f} m²/year** | Robust median annual surface area change. |",
         f"| **Net Surface Change** | **{pct_change:+.1f}%** | Baseline: {baseline_area:,.0f} m² → Latest: {current_area:,.0f} m². |",
-        f"| **JJAS Rainfall Correlation ($r$)** | **$r = {r_val:+.3f}$** ($p = {r_pval:.4f}, R^2 = {r_sq:.3f}$) | {'Decoupled from same-year monsoon precipitation.' if rainfall_data.get('decoupling_detected') else 'Coupled with monsoon precipitation.'} |\n",
+        f"| **JJAS Rainfall Correlation ($r$)** | **$r = {r_val:+.3f}$** ($p = {r_pval:.4f}, R^2 = {r_sq:.3f}$) | {rain_note} |\n",
     ]
 
     if change_point_data:
