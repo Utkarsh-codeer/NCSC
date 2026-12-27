@@ -338,6 +338,8 @@ def chart_stats_dashboard(analysis, ml_eval):
 def main():
     analysis, ml_eval = load_verified_outputs()
     figs_dir = OUT / "figures"
+    for old_png in figs_dir.glob("*.png"):
+        old_png.unlink()
 
     figs = [
         ("01_historical_water_area_trend.png", chart_history(analysis)),
@@ -369,6 +371,10 @@ def main():
     shutil.copy2("outputs/reports/REAL_DATA_ANALYSIS.json", OUT / "civic_dossiers" / "REAL_DATA_ANALYSIS.json")
     shutil.copy2("outputs/reports/MOTI_JHEEL_CIVIC_ACTION_DOSSIER.md", OUT / "civic_dossiers" / "MOTI_JHEEL_CIVIC_ACTION_DOSSIER.md")
     shutil.copy2("outputs/reports/MOTI_JHEEL_PREVENTION_AND_PRECAUTION_GUIDE.md", OUT / "civic_dossiers" / "MOTI_JHEEL_PREVENTION_AND_PRECAUTION_GUIDE.md")
+    shutil.copy2("JALDRISHTI_AUDIT_AND_DOCUMENTATION.md", OUT / "JALDRISHTI_AUDIT_AND_DOCUMENTATION.md")
+    shutil.copy2("docs/TECHNICAL_DOCUMENTATION.md", OUT / "TECHNICAL_DOCUMENTATION.md")
+    shutil.copy2("docs/MODEL_CARD.md", OUT / "MODEL_CARD.md")
+    shutil.copy2("README.md", OUT / "README.md")
     print(f"  ✓ Compiled {pdf_path}")
 
 

@@ -57,6 +57,12 @@ def _build_pdf(path: Path, story: list) -> None:
 def main() -> None:
     analysis, ml_eval = load_verified_outputs()
 
+    # Clear stale outputs before regenerating
+    for folder in (CHARTS_DIR, DOCS_DIR, PDFS_DIR, DATA_DIR):
+        for old_file in folder.glob("*"):
+            if old_file.is_file():
+                old_file.unlink()
+
     # 1. Generate high-res PNG + PDF charts
     chart_specs = [
         ("01_historical_water_area_trend", chart_history(analysis)),

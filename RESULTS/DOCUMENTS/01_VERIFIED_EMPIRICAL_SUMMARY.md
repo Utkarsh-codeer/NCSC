@@ -1,5 +1,5 @@
 # JalDrishti — Verified Empirical Summary
-**Site**: Moti Jheel (Twin Reservoirs) (26.4761°N, 80.3141°E) | **Generated**: 2026-12-27 23:36 IST
+**Site**: Moti Jheel (Twin Reservoirs) (26.4761°N, 80.3141°E) | **Generated**: 2026-12-27 23:39 IST
 **OSM Mapped Basin Capacity**: 54,420.9 m² (ways 33099232 & 33099233)
 
 | Year | Post-Monsoon AWEI_sh (m²) | Post-Monsoon MNDWI (m²) | South Basin (m²) | North Basin (m²) | JJAS Rain (mm) |

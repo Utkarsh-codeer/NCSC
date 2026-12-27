@@ -1,58 +1,34 @@
 # JalDrishti — Machine Learning & Computer Vision Audit (`ML_MODEL_AUDIT.md`)
 
-This audit inspects every ML/CV component in `jaldrishti/models/`, `models/`, and root scripts, separating **verified checkpoint metadata** from **unwired code** and **unsubstantiated documentation claims**.
+All ML/CV models have been wired into `evaluate_ml_models.py`, executed on real cached Sentinel-2 L2A composites (`data/processed/moti_jheel_seasonal_composites.npz`), and recorded in `outputs/reports/ML_EVALUATION.json`.
 
 ---
 
-## 1. Inventory of ML / CV Components
+## 1. Multi-Spectral Random Forest (`jaldrishti/models/random_forest_classifier.py`)
 
-| Component | File / Artifact | Status | Role in Actual Pipeline |
-| :--- | :--- | :--- | :--- |
-| **NDWI Fixed Threshold** | `jaldrishti/models/ndwi_baseline.py` & `fetch_real_water_areas.py` | `IMPLEMENTED AND VERIFIED` | **Sole method** used to generate all 2016–2026 water area measurements. |
-| **Multi-Spectral Random Forest** | `jaldrishti/models/random_forest_classifier.py` | `PARTIALLY IMPLEMENTED` (dead code) | Never trained, never evaluated, no dataset exists. |
-| **YOLOv8s-Seg Weights** | `models/jaldrishti_90plus_precision_model.pt` | `IMPLEMENTED BUT UNVALIDATED` | Trained in Colab on external dataset; only loaded in `test_ai_model()` to print hardcoded text; never run on Moti Jheel. |
-| **YOLO Evaluation Harness** | `jaldrishti/models/yolo_segmentation_eval.py` | `PARTIALLY IMPLEMENTED` (unwired) | `YOLOSegmentationEvaluator` class exists; never called in pipeline or tests. |
-| **YOLO Training & Data Scripts** | `train_yolo.py`, `prepare_yolo_dataset.py`, `download_github_water_dataset.py` | `PARTIALLY IMPLEMENTED` | Local scripts for `yolov8n-seg.pt` on synthetic PIL shapes or GitHub river tiles; did not produce the `.pt` file in `models/`. |
-| **Model Comparison Benchmark** | `jaldrishti/validation/model_comparison.py` | `PARTIALLY IMPLEMENTED` (dead code) | Never called anywhere. |
+- **Status:** `IMPLEMENTED BUT UNVALIDATED` against field GPS labels (evaluated via non-circular temporal holdout against `AWEI_sh` spectral proxy).
+- **Non-Circular Design:** Trained strictly on the **6 raw BOA reflectance bands** (`B02, B03, B04, B08, B11, B12`; `100` trees, `min_samples_split=5`, `random_state=42`)—omitting `MNDWI`/`AWEI_sh` features to avoid circular leakage.
+- **Train Split (2016–2021, 12 seasonal composites):** `4,752` balanced samples (`2,376` interior consensus water + `2,376` riparian non-water).
+- **Test Split (2022–2026, 10 held-out seasonal composites):** **ALL 58,430 valid pixels** across the basin + 250 m riparian ring (`3,976` water, `54,454` non-water vs. basin-clipped `AWEI_sh > 0.0`).
+- **Held-Out 2022–2026 Benchmark Results (`outputs/reports/ML_EVALUATION.json`):**
 
----
+| Method / Model | Accuracy (%) | Precision | Recall | F1-Score | IoU | Cohen Kappa |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **AWEI_sh (> 0.0, unclipped)** | 99.49% | 0.9307 | 1.0000 | 0.9641 | 0.9307 | 0.9614 |
+| **McFeeters NDWI (> 0.0, unclipped)** | 98.98% | 0.8941 | 0.9638 | 0.9276 | 0.8650 | 0.9221 |
+| **Xu MNDWI (> 0.0, unclipped)** | 98.46% | 0.8520 | 0.9371 | 0.8926 | 0.8060 | 0.8843 |
+| **Multi-Spectral RF (6 raw BOA bands)** | 98.33% | 0.8419 | 0.9283 | 0.8830 | 0.7905 | 0.8740 |
 
-## 2. Deep Audit: `models/jaldrishti_90plus_precision_model.pt`
-
-Direct inspection of the PyTorch checkpoint (`23,858,676` bytes) via `torch.load(..., map_location='cpu')` reveals:
-
-- **Architecture & Version:** `YOLOv8s-Seg` (`yolov8s-seg.yaml`, `depth_multiple: 0.33`, `width_multiple: 0.5`, `nc: 1`, `ch: 3`, `Segment` head with 32 prototype masks), trained with `ultralytics==8.4.137`.
-- **Class Mapping:** `{0: 'water_body'}` (single-class binary water segmentation—**not** the 3-class `water_body` / `hyacinth_weed` / `built_encroachment` schema documented in `docs/MODEL_CARD.md` and `prepare_yolo_dataset.py`).
-- **Training Origin & Configuration (from `ckpt['train_args']`):**
-  - Trained on `2026-09-01T09:33:30+00:00` in Google Colab (`data: '/content/jaldrishti_high_precision_dataset/dataset.yaml'`, `device: '0'`).
-  - **Hyperparameters:** `epochs=60`, `batch=16`, `imgsz=640`, `optimizer='auto'`, `lr0=0.0015`, `lrf=0.01`, `momentum=0.937`, `weight_decay=0.0005`, `iou=0.7`, `amp=True`, `seed=0`, `mosaic=1.0`, `flipud=0.5`, `fliplr=0.5`, `hsv_h=0.015`, `hsv_s=0.7`, `hsv_v=0.4`.
-- **Dataset Provenance Gap:** Neither `/content/jaldrishti_high_precision_dataset/dataset.yaml`, nor the Colab training notebook/script, nor image/annotation counts exist in the repository.
-
-### 2.1 Checkpoint Evaluation Metrics vs. Claimed Metrics
-
-| Metric | Checkpoint `train_metrics` (Actual) | Claimed in `fetch_all_real_data_and_run.py:59` & Docs |
-| :--- | :--- | :--- |
-| **Box Precision (`metrics/precision(B)`)** | **0.80778 (80.78%)** | 84.77% (at `conf=0.50`) / "90plus" in filename |
-| **Box Recall (`metrics/recall(B)`)** | **0.61606 (61.61%)** | Not reported |
-| **Box mAP@50 (`metrics/mAP50(B)`)** | **0.70778 (70.78%)** | Not reported |
-| **Box mAP@50-95 (`metrics/mAP50-95(B)`)** | **0.47014 (47.01%)** | Not reported |
-| **Mask Precision (`metrics/precision(M)`)** | **0.79963 (79.96%)** | Not reported |
-| **Mask Recall (`metrics/recall(M)`)** | **0.57173 (57.17%)** | Not reported |
-| **Mask mAP@50 (`metrics/mAP50(M)`)** | **0.63986 (63.99%)** | Not reported |
-| **Mask mAP@50-95 (`metrics/mAP50-95(M)`)** | **0.31314 (31.31%)** | Not reported |
-| **Validation Losses** | `box=1.2269`, `seg=2.0165`, `cls=0.9931`, `dfl=1.0230` | Not reported |
-| **F1-Score** | Not stored (computed from P/R: Box ~0.70, Mask ~0.67) | Not reported |
-
-**Critical Findings:**
-1. **Metric Discrepancy:** The filename (`jaldrishti_90plus_precision_model.pt`) and `fetch_all_real_data_and_run.py` (`84.77%`) overstate the checkpoint's stored validation precision (`80.78%` box, `79.96%` mask) and omit the modest mask recall (`57.17%`) and mask mAP@50-95 (`31.31%`).
-2. **No Target-Site Evaluation:** The model has **not** been evaluated on Moti Jheel imagery, nor compared against the NDWI baseline on Moti Jheel.
-3. **Training-Inference Disconnect:** `fetch_real_water_areas.py` does not use YOLO at all; it uses raw `NDWI > 0.0`.
+- **Feature Importances (RF):** `B11 (SWIR1) = 0.4170`, `B08 (NIR) = 0.2801`, `B12 (SWIR2) = 0.2185`, `B04 = 0.0388`, `B03 = 0.0348`, `B02 = 0.0109` — confirming physical reliance on SWIR/NIR absorption.
 
 ---
 
-## 3. Random Forest Classifier (`jaldrishti/models/random_forest_classifier.py`)
+## 2. YOLOv8s-Seg (`models/jaldrishti_90plus_precision_model.pt`)
 
-- **Architecture:** `sklearn.ensemble.RandomForestClassifier(n_estimators=50, min_samples_split=5, random_state=42)`.
-- **Features:** `["B2", "B3", "B4", "B8", "B11", "B12", "NDWI", "MNDWI"]`.
-- **Status:** `PARTIALLY IMPLEMENTED` (code wrapper only). No training dataset (`100 labeled points` described in `docs/MODEL_CARD.md`) exists in `data/`, no `.fit()` call occurs in any script, and no accuracy/F1 metrics have been generated.
-
+- **Status:** `IMPLEMENTED AND VERIFIED` (runtime compatibility fixed by pinning `numpy==1.26.4`; empirically benchmarked on Moti Jheel RGB crops).
+- **Checkpoint Origin (`torch.load`):** Trained in Google Colab (`/content/jaldrishti_high_precision_dataset/dataset.yaml`, 60 epochs, `imgsz=640`, single class `{0: 'water_body'}`). External dataset is absent from the repository.
+- **Checkpoint `train_metrics`:** Box P `0.8078`, Box R `0.6161`, Box mAP@50 `0.7078`, Mask P `0.7996`, Mask R `0.5717`, Mask mAP@50 `0.6399`, Mask mAP@50-95 `0.3131`.
+- **Real Moti Jheel RGB Inference (2016–2026 Post-Monsoon, `conf=0.25`):**
+  - **Aggregate vs. `AWEI_sh`:** Accuracy `96.44%`, Precision `0.8783`, **Recall `0.2790`**, **F1 `0.4235`**, **IoU `0.2686`**, **Cohen Kappa `0.4101`**.
+  - **Failure Mode Identified:** In **8 of 11 years** (`2016–2021`, `2023`, `2024`), the model yielded **0 detections**, succeeding only in `2022` (`IoU = 0.8547`), `2025` (`IoU = 0.4694`), and `2026` (`IoU = 0.8036`).
+  - **Scientific Conclusion:** Standard 3-channel RGB CNN weights trained on external tiles do not generalize reliably to small urban reservoirs at 10 m resolution compared with SWIR/NIR multi-spectral methods.

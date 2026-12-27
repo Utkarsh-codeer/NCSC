@@ -1,47 +1,46 @@
 # JalDrishti — Statistical Analysis Audit (`STATISTICAL_ANALYSIS.md`)
 
-All statistical modules in `jaldrishti/statistics/` were audited for mathematical correctness, assumptions, missing-data treatment, and verified outputs in `outputs/reports/REAL_DATA_ANALYSIS.json`.
+All statistical tests were executed strictly on **observed** 2016–2026 seasonal Sentinel-2 `AWEI_sh` composites (`n = 11`, zero extrapolated points) and measured NASA POWER meteorology (`outputs/reports/REAL_DATA_ANALYSIS.json`).
 
 ---
 
-## 1. Implemented Statistical Methods
+## 1. Statistical Methods Implemented
 
-| Method | File & Function | Status | Implemented? |
-| :--- | :--- | :--- | :--- |
-| **Mann-Kendall Trend Test** | `jaldrishti/statistics/mann_kendall.py:12` (`compute_mann_kendall_test`) | `IMPLEMENTED AND VERIFIED` | Yes (original non-seasonal) |
-| **Sen's Slope Estimator** | `jaldrishti/statistics/sens_slope.py:11` (`compute_sens_slope`) | `IMPLEMENTED AND VERIFIED` | Yes |
-| **Pearson & Spearman Correlation** | `jaldrishti/statistics/rainfall_correlation.py:13` (`correlate_water_with_rainfall`) | `IMPLEMENTED AND VERIFIED` | Yes |
-| **OLS Linear Projections** | `jaldrishti/statistics/future_projections.py:13` (`compute_future_projections`) | `IMPLEMENTED BUT UNVALIDATED` | Yes |
-| **Seasonal Mann-Kendall** | — | `NOT FOUND` | No |
-| **Autocorrelation / Pre-Whitening** | — | `NOT FOUND` | No |
-| **Change-Point Detection (e.g. Pettitt)** | — | `NOT FOUND` | No |
+| Method | Code Reference | Status |
+| :--- | :--- | :--- |
+| Original & Hamed-Rao (1998) Modified Mann-Kendall | `jaldrishti/statistics/mann_kendall.py` | `IMPLEMENTED AND VERIFIED` |
+| Seasonal Mann-Kendall & Seasonal Sen's Slope (Hirsch et al., 1982) | `jaldrishti/statistics/mann_kendall.py` | `IMPLEMENTED AND VERIFIED` |
+| Sen's Slope Estimator | `jaldrishti/statistics/sens_slope.py` | `IMPLEMENTED AND VERIFIED` |
+| Pettitt (1979) Non-Parametric Change-Point Test | `jaldrishti/statistics/change_point.py` | `IMPLEMENTED AND VERIFIED` |
+| Pearson / Spearman Correlation (fixed `abs(r)`) & Multivariate OLS | `jaldrishti/statistics/rainfall_correlation.py` | `IMPLEMENTED AND VERIFIED` |
+| Basin-Bounded OLS Projections with 95% Prediction Intervals | `jaldrishti/statistics/future_projections.py` | `IMPLEMENTED BUT UNVALIDATED` |
 
 ---
 
-## 2. Method-by-Method Technical Audit
+## 2. Verified Outputs (`outputs/reports/REAL_DATA_ANALYSIS.json`)
 
-### 2.1 Mann-Kendall Trend Test (`compute_mann_kendall_test`)
-- **Mathematical Basis:** Computes $S = \sum_{k=1}^{n-1}\sum_{j=k+1}^{n} \text{sgn}(x_j - x_k)$, tie-corrected variance $\text{Var}(S) = \frac{1}{18}[n(n-1)(2n+5) - \sum t(t-1)(2t+5)]$, continuity-corrected $Z = (S \mp 1)/\sqrt{\text{Var}(S)}$, two-tailed $p = 2(1 - \Phi(|Z|))$, and Kendall's $\tau = 2S / [n(n-1)]$.
-- **Input & Sampling:** Annual post-monsoon water area ($n = 11$, 2016–2026, where 2026 is linearly extrapolated to `58,100 m²`). Significance threshold $\alpha = 0.05$.
-- **Verified Output (`REAL_DATA_ANALYSIS.json`):**
-  - $S = 47$, $\text{Var}(S) = 165.0$, $Z = +3.5811$, $p = 0.000342$, $\tau = +0.8545$, `trend = "increasing"`, `is_significant = true`.
-- **Assumptions & Gaps:**
-  - **Serial Correlation:** Not tested or corrected (no Durbin-Watson, lag-1 ACF check, or Hamed-Rao / Yue-Wang variance correction). Positive autocorrelation in multi-year water storage can inflate $|Z|$ and understate $p$.
-  - **Sample Size & Extrapolation:** Including an extrapolated 2026 point artificially adds $+10$ positive pairs to $S$. Excluding 2026 ($n=10$, 2016–2025) would still show an increasing trend, but any trend test should operate strictly on observed data.
-  - **Seasonality:** Annual sampling (1 November scene/year) avoids intra-annual seasonality, assuming consistent post-monsoon hydro-period timing.
+### 2.1 Trend & Autocorrelation Tests (2016–2026, $n=11$)
+- **Post-Monsoon `AWEI_sh` (`buf10`):**
+  - Original MK: $S = 29, \text{Var}(S) = 165.0, Z = +2.1798, p = 0.02927, \tau = +0.5273$ (`increasing`).
+  - Hamed-Rao Modified MK: `lag1_rank_autocorr = 0.379` (no significant lags at 95% threshold; correction factor `1.0`), $Z^* = +2.1798, p^* = 0.02927$.
+  - Sen's Slope: $+2,777.8\text{ m}^2/\text{yr}$ ($+13.04\%/\text{yr}$ relative to 2016 `21,300 m²`).
+- **Pre-Monsoon `AWEI_sh` (`buf10`):**
+  - Hamed-Rao Modified MK: $S = 30, Z^* = +2.2645, p^* = 0.02354, \tau = +0.5455$, Sen's Slope $= +2,788.9\text{ m}^2/\text{yr}$.
+- **Seasonal Mann-Kendall (Pre-Monsoon + Post-Monsoon):**
+  - $S = 59, \text{Var}(S) = 329.0, Z = +3.1976, p = 0.001386, \tau = +0.5364$, Seasonal Sen's Slope $= +2,781.7\text{ m}^2/\text{yr}$.
+- **Compartment Breakdown (Post-Monsoon):**
+  - South (`way 33099232`): $Z^* = +1.3384, p^* = 0.1808$ (`no_trend` monotonically because it stayed `0 m²` from 2019–2021 then stepped up in 2022).
+  - North (`way 33099233`): $Z^* = +1.5665, p^* = 0.1172$ (historically stable around `21.2k–24.4k m²` after 2017).
+- **250 m Riparian Ring:**
+  - `NDVI`: Significant increase ($Z = +2.024, p = 0.0430$; Hamed-Rao $Z^* = +3.737, p^* = 0.00019$).
+  - `NDBI`: No significant trend ($Z^* = -0.934, p^* = 0.3502$).
 
-### 2.2 Sen's Slope Estimator (`compute_sens_slope`)
-- **Mathematical Basis:** $\hat{\beta} = \text{median}_{k < j} \left(\frac{y_j - y_k}{t_j - t_k}\right)$; percentage rate $= (\hat{\beta} / y_{\text{base}}) \times 100$.
-- **Verified Output:** $\hat{\beta} = +2,700.0\text{ m}^2/\text{year}$ ($+7.20\%/\text{year}$ relative to 2016 baseline `37,500 m²`).
-- **Note:** `run_real_data_analysis.py:139` has a comment `# Normalise key names (function returns 'slope' not 'sens_slope')`, whereas `compute_sens_slope` actually returns `'sens_slope'`. It works only because of the `.get('slope', ss.get('sens_slope', 0))` fallback.
+### 2.2 Pettitt Change-Point Detection
+- **Post-Monsoon:** Significant step change at **2022** ($K_T = 30.0, p = 0.0485$), with pre-2022 mean $= 23,566.7\text{ m}^2$ shifting to post-2022 mean $= 45,200.0\text{ m}^2$ ($+21,633.3\text{ m}^2$ or $+91.8\%$).
+- **Pre-Monsoon:** Inflection at **2023** ($K_T = 28.0, p = 0.0784$; `17,542.9` $\to$ `38,675.0 m²`), lagging post-monsoon by one dry season following the 2022 South basin refill.
 
-### 2.3 Rainfall Decoupling Correlation (`correlate_water_with_rainfall`)
-- **Mathematical Basis:** `scipy.stats.pearsonr` ($r$, $p$, $R^2$) and `scipy.stats.spearmanr` ($\rho$, $p$) after pairwise `NaN` removal.
-- **Hardcoded Threshold:** `decoupling_detected = (pearson_r < 0.35)`. Note that this flags *any* negative correlation (even $r = -0.90$) as "decoupled" because it checks `pearson_r < 0.35` rather than `abs(pearson_r) < 0.35`!
-- **Verified Output:** $r = -0.3267$ ($p = 0.3268$, $R^2 = 0.1067$), $\rho = -0.1909$ ($p = 0.5739$), `decoupling_detected = true`.
-- **Methodological Limitation:** Correlating raw annual water area against same-year JJAS rainfall ignores multi-year groundwater/storage lag and the non-stationarity of the 2016–2019 decline followed by 2019–2025 expansion.
-
-### 2.4 Future Projections (`compute_future_projections`)
-- **Mathematical Basis:** Simple OLS regression (`scipy.stats.linregress`) on 2016–2026 (`slope = +2,743.64 m²/yr`, `R² = 0.7975`, `p = 0.00021`), projecting `60,843.6 m²` (2027) to `82,792.7 m²` (2035), with `collapse_year = null` and `extinction_year = null`.
-- **Contradiction in Codebase:** `jaldrishti/reporting/prevention_and_precaution_engine.py` uses hardcoded negative defaults (`slope = -3850.0`, `collapse_year = 2031`, `extinction_year = 2036`) when generating restoration guides, directly contradicting the positive trend in `REAL_DATA_ANALYSIS.json`. Moreover, linear extrapolation to `82,792.7 m²` exceeds Moti Jheel's physical basin capacity (~`63,000 m²`) without bounding.
-
+### 2.3 Meteorological Coupling & Multivariate OLS Regression
+- **Same-Year JJAS Rainfall vs. Post-Monsoon Area:** Pearson $r = -0.0600$ ($p = 0.8610$, $R^2 = 0.0036$), Spearman $\rho = 0.0000$ ($p = 1.000$).
+- **JJAS Mean Temperature (`T2M`):** $r = +0.4270$ ($p = 0.1903$), $\rho = +0.5239$ ($p = 0.0981$).
+- **Post-Monsoon RH (`RH2M`):** $r = +0.4224$ ($p = 0.1956$), $\rho = +0.4455$ ($p = 0.1697$).
+- **Multiple OLS (`Rain + Temp + RH`):** $R^2 = 0.3603$, Adjusted $R^2 = 0.0861$, $F = 1.314$, $p = 0.3435$ (`climate_model_significant = false`).
