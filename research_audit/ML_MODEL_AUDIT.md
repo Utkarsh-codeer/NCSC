@@ -1,34 +1,39 @@
-# JalDrishti — Machine Learning & Computer Vision Audit (`ML_MODEL_AUDIT.md`)
+# JalDrishti — Machine Learning, RF–AWEI Resolution & CV Audit (`ML_MODEL_AUDIT.md`)
 
-All ML/CV models have been wired into `evaluate_ml_models.py`, executed on real cached Sentinel-2 L2A composites (`data/processed/moti_jheel_seasonal_composites.npz`), and recorded in `outputs/reports/ML_EVALUATION.json`.
+All machine-learning and computer-vision components were audited in `evaluate_ml_models.py` (`outputs/reports/ML_AND_VALIDATION_AUDIT.json`) and evaluated without circular spectral-index training leakage.
 
 ---
 
-## 1. Multi-Spectral Random Forest (`jaldrishti/models/random_forest_classifier.py`)
+## 1. Resolution of RF–AWEI Discrepancy (Module E)
 
-- **Status:** `IMPLEMENTED BUT UNVALIDATED` against field GPS labels (evaluated via non-circular temporal holdout against `AWEI_sh` spectral proxy).
-- **Non-Circular Design:** Trained strictly on the **6 raw BOA reflectance bands** (`B02, B03, B04, B08, B11, B12`; `100` trees, `min_samples_split=5`, `random_state=42`)—omitting `MNDWI`/`AWEI_sh` features to avoid circular leakage.
-- **Train Split (2016–2021, 12 seasonal composites):** `4,752` balanced samples (`2,376` interior consensus water + `2,376` riparian non-water).
-- **Test Split (2022–2026, 10 held-out seasonal composites):** **ALL 58,430 valid pixels** across the basin + 250 m riparian ring (`3,976` water, `54,454` non-water vs. basin-clipped `AWEI_sh > 0.0`).
-- **Held-Out 2022–2026 Benchmark Results (`outputs/reports/ML_EVALUATION.json`):**
+Prior circular runs trained RF on `AWEI_sh + MNDWI` interior labels with balanced sampling, causing systematic over-prediction across shallow damp edges (`+10,900` to `+21,100 m²` inside `buf10`) and riparian false positives outside the basin (`3,300` to `27,300 m²`).
 
-| Method / Model | Accuracy (%) | Precision | Recall | F1-Score | IoU | Cohen Kappa |
+To break circularity cleanly:
+- **Retraining Source:** `MultiSpectralRandomForest` (`n_estimators=100`, `min_samples_split=5`, `seed=42`) trained on raw `6` Sentinel-2 BOA bands (`B02, B03, B04, B08, B11, B12`) using **independent ESA WorldCover 2020** (`class 80` water) across all `5,843 px` (`buf10 + 250 m ring`).
+- **Temporal Holdout vs. ESA WorldCover 2021 (unclipped):** Accuracy `97.40%`, Precision `0.5838`, Recall `0.9375`, `F1 = 0.7196`, **`IoU = 0.5620`**, `Kappa = 0.7067` (`TP=195, FP=139, FN=13, TN=5496`).
+- **Physical Feature Importances:** `B11 (SWIR1) = 0.4252`, `B12 (SWIR2) = 0.2635`, `B08 (NIR) = 0.1877`, `B03 = 0.0487`, `B04 = 0.0419`, `B02 = 0.0331`.
+
+---
+
+## 2. Head-to-Head Cross-Product Corroboration (`ML_AND_VALIDATION_AUDIT.json`)
+
+Evaluated across `40,901 px` of **Impact Observatory / Esri Annual LULC (`2017–2023`)** inside `buf10` (`5.96%` water prevalence):
+
+| Classifier (`buf10`-clipped) | Overall Acc | Precision | Recall | F1-Score | IoU | Cohen's $\kappa$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **AWEI_sh (> 0.0, unclipped)** | 99.49% | 0.9307 | 1.0000 | 0.9641 | 0.9307 | 0.9614 |
-| **McFeeters NDWI (> 0.0, unclipped)** | 98.98% | 0.8941 | 0.9638 | 0.9276 | 0.8650 | 0.9221 |
-| **Xu MNDWI (> 0.0, unclipped)** | 98.46% | 0.8520 | 0.9371 | 0.8926 | 0.8060 | 0.8843 |
-| **Multi-Spectral RF (6 raw BOA bands)** | 98.33% | 0.8419 | 0.9283 | 0.8830 | 0.7905 | 0.8740 |
+| **`AWEI_sh > 0.0` (Primary Method)** | **`98.49%`** | `0.9375` | `0.7995` | **`0.8630`** | **`0.7591`** | **`0.8551`** |
+| `MNDWI > 0.0` | `98.25%` | `0.8621` | `0.8405` | `0.8512` | `0.7409` | `0.8418` |
+| `NDWI > 0.0` | `98.33%` | `0.9554` | `0.7556` | `0.8439` | `0.7299` | `0.8352` |
+| `RF (trained WorldCover 2020)` | `97.87%` | `0.7840` | `0.8868` | `0.8322` | `0.7127` | `0.8209` |
 
-- **Feature Importances (RF):** `B11 (SWIR1) = 0.4170`, `B08 (NIR) = 0.2801`, `B12 (SWIR2) = 0.2185`, `B04 = 0.0388`, `B03 = 0.0348`, `B02 = 0.0109` — confirming physical reliance on SWIR/NIR absorption.
+Evaluated against **ESA WorldCover 2021** (`5,843 px`), `AWEI_sh (buf10)` likewise led all methods (`IoU = 0.8000, F1 = 0.8889, Kappa = 0.8845` vs RF `IoU = 0.6794`), confirming spectral physics (`AWEI_sh`) as the superior primary methodology.
 
 ---
 
-## 2. YOLOv8s-Seg (`models/jaldrishti_90plus_precision_model.pt`)
+## 3. Exploratory YOLOv8s-Seg Audit (Module I — Demoted)
 
-- **Status:** `IMPLEMENTED AND VERIFIED` (runtime compatibility fixed by pinning `numpy==1.26.4`; empirically benchmarked on Moti Jheel RGB crops).
-- **Checkpoint Origin (`torch.load`):** Trained in Google Colab (`/content/jaldrishti_high_precision_dataset/dataset.yaml`, 60 epochs, `imgsz=640`, single class `{0: 'water_body'}`). External dataset is absent from the repository.
-- **Checkpoint `train_metrics`:** Box P `0.8078`, Box R `0.6161`, Box mAP@50 `0.7078`, Mask P `0.7996`, Mask R `0.5717`, Mask mAP@50 `0.6399`, Mask mAP@50-95 `0.3131`.
-- **Real Moti Jheel RGB Inference (2016–2026 Post-Monsoon, `conf=0.25`):**
-  - **Aggregate vs. `AWEI_sh`:** Accuracy `96.44%`, Precision `0.8783`, **Recall `0.2790`**, **F1 `0.4235`**, **IoU `0.2686`**, **Cohen Kappa `0.4101`**.
-  - **Failure Mode Identified:** In **8 of 11 years** (`2016–2021`, `2023`, `2024`), the model yielded **0 detections**, succeeding only in `2022` (`IoU = 0.8547`), `2025` (`IoU = 0.4694`), and `2026` (`IoU = 0.8036`).
-  - **Scientific Conclusion:** Standard 3-channel RGB CNN weights trained on external tiles do not generalize reliably to small urban reservoirs at 10 m resolution compared with SWIR/NIR multi-spectral methods.
+- **Checkpoint (`models/jaldrishti_90plus_precision_model.pt`):** Single-class `water_body` model trained in Google Colab (`/content/jaldrishti_high_precision_dataset/dataset.yaml`, 60 epochs; missing external corpus). Checkpoint `train_metrics`: Box mAP@50 `0.7078`, Mask P `0.7996`, Mask R `0.5717`, Mask mAP@50 `0.6399`, Mask mAP@50-95 `0.3131`.
+- **Preprocessing Audit:** `RGB (B04, B03, B02)` × `3.5` clipped to `[0, 255]`, bilinearly upscaled `(108, 66) -> (640, 640)`, NMS `conf=0.25, iou=0.70`, nearest-neighbor back-projection.
+- **Aggregate Transfer Performance (`2016–2026` OND, `78,408 px` vs `AWEI_sh`):** Precision `0.8999`, **Recall `0.2837`**, `F1 = 0.4313`, **`IoU = 0.2750`**, `Kappa = 0.4183`.
+- **Year-by-Year Breakdown:** **0 detections in 8/11 years** (`2016–2021`, `2023`, `2024`), firing only in `2022` (`2` boxes, `IoU = 0.8013`), `2025` (`2` boxes, `IoU = 0.8529`), and `2026` (`1` box, `IoU = 0.5033`).
+- **Decision (`status = EXPLORATORY_DEMOTED_FROM_PRIMARY_STUDY`):** Demoted from quantitative water estimation due to domain mismatch and missing SWIR bands on 10 m RGB imagery.

@@ -1,46 +1,38 @@
 # JalDrishti — Production Technical Audit (`TECHNICAL_AUDIT.md`)
 
-**Audit Target:** `/Users/anika/Downloads/Utkarsh/NCSC` (JalDrishti v2.1.0, Post-Remediation State)  
-**Audit Standard:** Code-verified, runtime-tested audit of all source files, models, data artifacts, tests, and outputs.
+**Audit Target:** `/Users/anika/Downloads/Utkarsh/NCSC` (JalDrishti v2.1.0, Final Production Upgrade State)  
+**Audit Standard:** Code-verified, runtime-tested audit across all modules, acquisition inventories, validation layers, provenance manifests, and test suites (`Modules A–M`, `T1–T10`).
 
 ---
 
-## 1. Executive Summary of Production Implementation
+## 1. Executive Summary of Production Architecture
 
-JalDrishti has been upgraded from an unclipped single-scene NDWI script with missing configuration and dead ML modules into a synchronized, reproducible, multi-sensor remote-sensing and statistical pipeline targeting **Moti Jheel, Kanpur Nagar, Uttar Pradesh, India** ($26.4761^\circ\text{N}, 80.3141^\circ\text{E}$; `EPSG:32644`).
+JalDrishti has been engineered into a clean-run, cryptographically manifested, multi-sensor remote-sensing and statistical research pipeline monitoring **Moti Jheel, Kanpur Nagar, Uttar Pradesh, India** (`26.4761°N, 80.3141°E`; UTM Zone 44N / `EPSG:32644`).
 
-Key remediations completed and verified:
-1. **Centralized Configuration (`config.yaml`, `jaldrishti/config.py`):** Restored `config.yaml` and aligned dataclasses so all scripts load unified parameters.
-2. **Authoritative Polygon Boundary (`fetch_lake_boundary_osm.py`):** Queries Overpass API for the twin reservoirs of Moti Jheel (`way 33099232` South `26,527.6 m²` + `way 33099233` North `27,893.3 m²`, combined `54,420.95 m²`), outputting GeoJSON (`data/ground_truth/moti_jheel_osm_boundary.geojson`) and dual-track GPX (`data/ground_truth/moti_jheel_perimeter.gpx`).
-3. **Multi-Band, Radiometrically Harmonized, Cloud-Masked Seasonal Composites (`fetch_real_water_areas.py`):** Streams `B02, B03, B04, B08, B11, B12, SCL` from Microsoft Planetary Computer STAC (`sentinel-2-l2a`), dynamically reads `proj:transform`, harmonizes ESA Processing Baseline $\ge 04.00$ (`-0.1` offset), applies pixel-level `SCL` masking, computes 2-scene median composites for Pre-Monsoon (MAM) and Post-Monsoon (OND) 2016–2026 (22 seasonal records), and clips strictly to the OSM twin basins (`+10 m` buffer) and a `250 m` riparian ring (`NDVI`, `NDBI`).
-4. **Cross-Sensor & Meteorological Expansion:** Retrieves **JRC Global Surface Water** (`jrc-gsw`), **Landsat C2 L2** (`landsat-c2-l2`, 2022–2026), and **NASA POWER MERRA-2** `PRECTOTCORR`, `T2M`, `T2M_MAX`, `T2M_MIN`, `RH2M` (all 11 years 2016–2026 measured).
-5. **Statistical & ML Upgrades:** Added Hamed & Rao (1998) autocorrelation-modified Mann-Kendall, Seasonal Mann-Kendall (Hirsch et al., 1982), Pettitt (1979) change-point test, fixed the `rainfall_correlation.py` sign bug (`abs(pearson_r)`), added multivariate climate OLS regression, and ran non-circular temporal-holdout RF evaluation plus real Moti Jheel RGB `YOLOv8s-Seg` inference (`evaluate_ml_models.py`).
+Key architecture and engineering milestones verified in this state:
+1. **Repository Hygiene & Quarantine (`Module A`):** Legacy NCSC wrapper scripts (`jaldrishti_complete_run.py`, `generate_results_hub.py`, `fetch_all_real_data_and_run.py`, `community_iks/`, `prevention_and_precaution_engine.py`, `societal_report_generator.py`, legacy `outputs/charts/3_future_extinction_forecast.png`) were quarantined to `archive/legacy_ncsc/`. A pinned `requirements.lock.txt`, unified `config.yaml` (`jaldrishti/config.py`), structured logger/hasher (`jaldrishti/provenance.py`), and single-command orchestrator (`run_pipeline.py`) now govern all execution.
+2. **Spatial Integrity (`Module B`, `jaldrishti/spatial.py`):** OpenStreetMap twin-reservoir polygons (`way 33099232` South `26,527.62 m²`, `way 33099233` North `27,893.33 m²`, combined `54,420.95 m²`) are validated for metric UTM projection (`EPSG:32644`), polygon validity, zero compartment overlap (`0.0 m²`), and strict disjointness between `shoreline_buffer_10m` (`710 px`) and `riparian_ring_250m` (`5,133 px`) using pixel-center-in-polygon selection.
+3. **Harmonized Sentinel-2 L2A Acquisition & Inventory (`Modules C–D`):** `418` Planetary Computer STAC candidates are logged in `data/interim/sentinel2_acquisition_inventory.json`; `44` distinct-date clear scenes (`2` per MAM/OND seasonal composite for `2016–2026`, `aoi_clear_fraction = 1.0`) undergo ESA PB `>= 04.00` `-0.1` offset harmonization, `SCL` masking (`[0, 1, 3, 8, 9, 10, 11]`), `AWEI_sh` / `MNDWI` / `NDWI` extraction, shoreline mixed-pixel RSS/bound uncertainty, and `[-0.10, +0.10]` threshold sensitivity analysis.
+4. **Independent Validation & Cross-Sensor Corroboration (`Modules E, F, I, J`):** `evaluate_ml_models.py` resolves circular RF–AWEI discrepancy via out-of-sample ESA WorldCover retraining (`2020 -> 2021`), benchmarks optical indices & RF against IO Annual LULC (`2017–2023`) and Sentinel-1 C-band SAR RTC (`2016–2026`), demotes `YOLOv8s-Seg` (`Recall = 0.2837, IoU = 0.275`) to exploratory status, and exports an unbiased `n = 300` stratified sampling protocol (`data/validation/stratified_reference_protocol.csv`). Landsat `2022–2026` explicitly excludes SLC-off Landsat-7 (`LE07`).
+5. **Statistical Rigor & Claim Discipline (`Modules G, H, K, L`):** `run_real_data_analysis.py` computes original MK, Hamed-Rao with small-sample deflation safeguard (`p_value_conservative`), Seasonal MK, Sen's slope with Gilbert (1987) 95% CIs, Pettitt (1979) change-point, Holm-Bonferroni FWER adjustments, multi-window NASA POWER antecedent rainfall correlations (`JJAS`, `JAS`, `ON`, `HydroYr`), and OLS regression with VIF/Durbin-Watson/Shapiro-Wilk diagnostics. Future forecasts (`2027–2035`) and unverified capacity/causal/IKS claims are removed from primary outputs.
+6. **Testing & Provenance (`Module M`, `T1–T10`):** **32/32 `pytest` tests** pass, and `outputs/manifests/run_manifest.json` + `input_checksums.sha256` track every run.
 
 ---
 
-## 2. Capability Matrix (Current Verified State)
+## 2. Capability Classification Matrix
 
-| Capability | Status | Evidence / File Reference |
+| Capability | Classification | Evidence / File Reference |
 | :--- | :--- | :--- |
-| Centralized YAML config (`config.yaml`) | `IMPLEMENTED AND VERIFIED` | `config.yaml`, `jaldrishti/config.py` |
-| OSM Twin-Reservoir GeoJSON & GPX (`33099232`, `33099233`) | `IMPLEMENTED AND VERIFIED` | `fetch_lake_boundary_osm.py`, `data/ground_truth/moti_jheel_osm_boundary.geojson` |
-| Sentinel-2 L2A PB>=04.00 harmonization + `SCL` masking | `IMPLEMENTED AND VERIFIED` | `jaldrishti/preprocessing/spectral_indices.py`, `cloud_mask.py`, `fetch_real_water_areas.py` |
-| Polygon-clipped `NDWI`, `MNDWI`, `AWEI_sh`, `NDVI`, `NDBI` | `IMPLEMENTED AND VERIFIED` | `fetch_real_water_areas.py`, `data/raw/moti_jheel_real_areas.csv` |
-| JRC GSW & Landsat C2 L2 cross-sensor validation | `IMPLEMENTED AND VERIFIED` | `fetch_real_water_areas.py`, `data/processed/cross_sensor_validation.json` |
-| NASA POWER `PRECTOTCORR`, `T2M`, `RH2M` (2016–2026) | `IMPLEMENTED AND VERIFIED` | `fetch_real_rainfall.py`, `data/raw/kanpur_real_monsoon_rainfall.csv` |
-| Original, Hamed-Rao Modified & Seasonal Mann-Kendall | `IMPLEMENTED AND VERIFIED` | `jaldrishti/statistics/mann_kendall.py` |
-| Sen's Slope & Pettitt (1979) Change-Point Test | `IMPLEMENTED AND VERIFIED` | `jaldrishti/statistics/sens_slope.py`, `change_point.py` |
-| Climate correlation & multivariate OLS regression | `IMPLEMENTED AND VERIFIED` | `jaldrishti/statistics/rainfall_correlation.py` |
-| Basin-bounded OLS projections with 95% CIs | `IMPLEMENTED BUT UNVALIDATED` | `jaldrishti/statistics/future_projections.py` |
-| Multi-Spectral Random Forest (non-circular 6-band holdout) | `IMPLEMENTED BUT UNVALIDATED` (proxy labels, no field DGPS) | `evaluate_ml_models.py`, `outputs/reports/ML_EVALUATION.json` |
-| YOLOv8s-Seg inference on Moti Jheel RGB | `IMPLEMENTED AND VERIFIED` (low recall `0.279` on 10m RGB) | `evaluate_ml_models.py`, `models/jaldrishti_90plus_precision_model.pt` |
-| Field DGPS perimeter survey & bathymetry | `NOT FOUND` (physical fieldwork required) | Explicitly noted as missing in reports |
-| Verified community IKS survey transcripts | `NOT FOUND` (`iks_interviews.csv` is template only) | `jaldrishti/community_iks/interview_analyzer.py` flags `verified_field_data: false` |
-| Automated unit & integration tests (`pytest`) | `IMPLEMENTED AND VERIFIED` (24/24 pass) | `tests/test_*.py` |
-
----
-
-## 3. Environment & Verification Summary
-
-- **Python / Dependency Alignment (`requirements.txt`, `setup_env.sh`):** Updated to pin `numpy>=1.26.4,<2.0.0` (resolving `torch 2.2.2` C-API compatibility on macOS `x86_64`), include `pystac-client`, `planetary-computer`, `tifffile`, `fsspec`, `zarr`, `aiohttp`, `reportlab`, `fpdf2`, `pypdf`, `pytest`, and remove unused GEE references.
-- **Test Execution (`./venv/bin/pytest tests/ -v`):** **24 passed in 2.65s** across `test_extended_pipeline.py` (13 tests), `test_ground_truth.py` (3 tests), `test_spectral_indices.py` (4 tests), and `test_statistics.py` (4 tests).
+| Centralized YAML config + dependency lock (`requirements.lock.txt`) | `IMPLEMENTED AND VERIFIED` | `config.yaml`, `jaldrishti/config.py`, `requirements.lock.txt` |
+| Provenance manifest, git state & SHA-256 checksums (`run_pipeline.py`) | `IMPLEMENTED AND VERIFIED` | `jaldrishti/provenance.py`, `outputs/manifests/run_manifest.json` |
+| OSM twin-reservoir UTM geometry & disjoint mask topology | `IMPLEMENTED AND VERIFIED` | `jaldrishti/spatial.py`, `fetch_lake_boundary_osm.py` |
+| Sentinel-2 PB `>= 04.00` harmonization, `SCL` masking, 418-scene inventory | `IMPLEMENTED AND VERIFIED` | `fetch_real_water_areas.py`, `data/interim/sentinel2_acquisition_inventory.json` |
+| Polygon-clipped `AWEI_sh` + uncertainty + threshold sensitivity | `IMPLEMENTED AND VERIFIED` | `data/raw/moti_jheel_real_areas.csv`, `REAL_DATA_ANALYSIS.json` |
+| JRC GSW, ESA WorldCover, IO Annual LULC, L8/9 C2 L2, S1 SAR RTC | `IMPLEMENTED AND VERIFIED` | `data/processed/independent_reference_layers.npz`, `cross_sensor_validation.json` |
+| NASA POWER `PRECTOTCORR`, `T2M`, `RH2M` + antecedent windows (`2015–2026`) | `IMPLEMENTED AND VERIFIED` | `fetch_real_rainfall.py`, `data/raw/kanpur_real_monsoon_rainfall.csv` |
+| MK, Hamed-Rao (deflation safeguard), Seasonal MK, Sen CI, Pettitt, Holm | `IMPLEMENTED AND VERIFIED` | `jaldrishti/statistics/*.py`, `outputs/tables/*` |
+| RF–AWEI discrepancy audit & WorldCover-trained non-circular RF | `IMPLEMENTED BUT UNVALIDATED` (EO proxy, no field GPS) | `evaluate_ml_models.py`, `outputs/reports/ML_AND_VALIDATION_AUDIT.json` |
+| Exploratory `YOLOv8s-Seg` audit (demoted from primary study) | `IMPLEMENTED AND VERIFIED` (low recall `0.2837` on 10 m RGB) | `models/jaldrishti_90plus_precision_model.pt`, `ML_AND_VALIDATION_AUDIT.json` |
+| Stratified `n = 300` blind validation sampling protocol | `PARTIALLY IMPLEMENTED` (coordinates ready; analyst labels pending) | `data/validation/stratified_reference_protocol.{csv,geojson}` |
+| Physical field DGPS walk, bathymetry & water quality assays | `NOT FOUND` (physical fieldwork required) | Documented in `LIM-01` (`limitations_register.json`) |
+| Automated test suite (`T1–T10`) | `IMPLEMENTED AND VERIFIED` (`32/32 passed`) | `tests/test_*.py` |

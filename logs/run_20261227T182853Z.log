@@ -1,0 +1,6 @@
+2026-12-27T23:58:53Z | INFO    | jaldrishti.pipeline | Cleaning outputs/ directory before clean run...
+2026-12-27T23:58:53Z | INFO    | jaldrishti.pipeline | START stage=evaluate_ml_and_validation cmd=/Users/anika/Downloads/Utkarsh/NCSC/venv/bin/python evaluate_ml_models.py
+2026-12-27T23:59:09Z | INFO    | jaldrishti.pipeline | DONE stage=evaluate_ml_and_validation elapsed=15.86s
+2026-12-27T23:59:09Z | INFO    | jaldrishti.pipeline | START stage=run_statistical_analysis cmd=/Users/anika/Downloads/Utkarsh/NCSC/venv/bin/python run_real_data_analysis.py
+2026-12-27T23:59:11Z | INFO    | jaldrishti.pipeline | DONE stage=run_statistical_analysis elapsed=2.10s
+2026-12-27T23:59:11Z | INFO    | jaldrishti.pipeline | START stage=generate_cartographic_figures cmd=/Users/anika/Downloads/Utkarsh/NCSC/venv/bin/python generate_scientific_charts.py

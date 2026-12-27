@@ -1,0 +1,773 @@
+{
+  "generated_at_utc": "2026-12-27T18:33:40.249968+00:00",
+  "validation_caveat": "No historical 2016-2026 in-situ field GPS or manual sub-meter photo-interpretation labels exist; metrics below measure multi-sensor / cross-product corroboration against independent Earth observation products (ESA WorldCover, IO LULC, Sentinel-1 SAR RTC), NOT ground-truth field validation.",
+  "stratified_reference_protocol": {
+    "total_points": 300,
+    "strata_counts": {
+      "south_compartment_interior": 75,
+      "north_compartment_interior": 75,
+      "shoreline_10m_edge_buffer": 75,
+      "riparian_250m_ring": 75
+    },
+    "csv_path": "data/validation/stratified_reference_protocol.csv",
+    "geojson_path": "data/validation/stratified_reference_protocol.geojson",
+    "protocol_status": "SAMPLING_DESIGN_READY_FOR_BLIND_HUMAN_INTERPRETATION"
+  },
+  "rf_awei_resolution": {
+    "resolution_diagnosis": {
+      "riparian_ring_included_in_clipped_rf_areas": false,
+      "previous_rf_circularity_cause": "Prior run trained RF on AWEI_sh+MNDWI-derived labels excluding ambiguous boundary pixels with 50/50 balancing, causing RF to over-predict shallow moist soil/edge pixels inside buf10.",
+      "independent_retraining_protocol": "RF retrained exclusively on raw 6 BOA bands of 2020 Sentinel-2 using independent ESA WorldCover 2020 water labels (class 80), tested temporally on ESA WorldCover 2021.",
+      "worldcover_2021_holdout_metrics": {
+        "accuracy": 0.973985966113298,
+        "precision": 0.5838323353293413,
+        "recall": 0.9375,
+        "f1_score": 0.7195571955719557,
+        "cohen_kappa": 0.7066885251532219,
+        "iou": 0.5619596541786743,
+        "confusion_matrix": [
+          [
+            5496,
+            139
+          ],
+          [
+            13,
+            195
+          ]
+        ],
+        "feature_importances": {
+          "B02": 0.03307,
+          "B03": 0.0487,
+          "B04": 0.04185,
+          "B08": 0.18767,
+          "B11": 0.42521,
+          "B12": 0.2635
+        }
+      },
+      "feature_importances": {
+        "B02": 0.03307,
+        "B03": 0.0487,
+        "B04": 0.04185,
+        "B08": 0.18767,
+        "B11": 0.42521,
+        "B12": 0.2635
+      }
+    },
+    "yearly_comparison": [
+      {
+        "year": 2016,
+        "awei_basin_m2": 21300,
+        "rf_basin_m2": 29000,
+        "awei_buf10_m2": 21300,
+        "rf_buf10_m2": 29300,
+        "rf_unclipped_riparian_false_positives_m2": 8300,
+        "diff_buf10_rf_minus_awei_m2": 8000,
+        "diff_in_basin_interior_m2": 7700,
+        "diff_in_10m_edge_buffer_m2": 300,
+        "iou_rf_vs_awei_buf10": 0.5195
+      },
+      {
+        "year": 2017,
+        "awei_basin_m2": 22000,
+        "rf_basin_m2": 34300,
+        "awei_buf10_m2": 23500,
+        "rf_buf10_m2": 39200,
+        "rf_unclipped_riparian_false_positives_m2": 16200,
+        "diff_buf10_rf_minus_awei_m2": 15700,
+        "diff_in_basin_interior_m2": 12300,
+        "diff_in_10m_edge_buffer_m2": 3400,
+        "iou_rf_vs_awei_buf10": 0.5793
+      },
+      {
+        "year": 2018,
+        "awei_basin_m2": 24200,
+        "rf_basin_m2": 29300,
+        "awei_buf10_m2": 24900,
+        "rf_buf10_m2": 32600,
+        "rf_unclipped_riparian_false_positives_m2": 15800,
+        "diff_buf10_rf_minus_awei_m2": 7700,
+        "diff_in_basin_interior_m2": 5100,
+        "diff_in_10m_edge_buffer_m2": 2600,
+        "iou_rf_vs_awei_buf10": 0.7584
+      },
+      {
+        "year": 2019,
+        "awei_basin_m2": 23400,
+        "rf_basin_m2": 28300,
+        "awei_buf10_m2": 23900,
+        "rf_buf10_m2": 34800,
+        "rf_unclipped_riparian_false_positives_m2": 13000,
+        "diff_buf10_rf_minus_awei_m2": 10900,
+        "diff_in_basin_interior_m2": 4900,
+        "diff_in_10m_edge_buffer_m2": 6000,
+        "iou_rf_vs_awei_buf10": 0.6868
+      },
+      {
+        "year": 2020,
+        "awei_basin_m2": 22800,
+        "rf_basin_m2": 27000,
+        "awei_buf10_m2": 23400,
+        "rf_buf10_m2": 32400,
+        "rf_unclipped_riparian_false_positives_m2": 3300,
+        "diff_buf10_rf_minus_awei_m2": 9000,
+        "diff_in_basin_interior_m2": 4200,
+        "diff_in_10m_edge_buffer_m2": 4800,
+        "iou_rf_vs_awei_buf10": 0.7222
+      },
+      {
+        "year": 2021,
+        "awei_basin_m2": 23200,
+        "rf_basin_m2": 24800,
+        "awei_buf10_m2": 23300,
+        "rf_buf10_m2": 27400,
+        "rf_unclipped_riparian_false_positives_m2": 6000,
+        "diff_buf10_rf_minus_awei_m2": 4100,
+        "diff_in_basin_interior_m2": 1600,
+        "diff_in_10m_edge_buffer_m2": 2500,
+        "iou_rf_vs_awei_buf10": 0.7915
+      },
+      {
+        "year": 2022,
+        "awei_basin_m2": 41600,
+        "rf_basin_m2": 39800,
+        "awei_buf10_m2": 41600,
+        "rf_buf10_m2": 41000,
+        "rf_unclipped_riparian_false_positives_m2": 7900,
+        "diff_buf10_rf_minus_awei_m2": -600,
+        "diff_in_basin_interior_m2": -1800,
+        "diff_in_10m_edge_buffer_m2": 1200,
+        "iou_rf_vs_awei_buf10": 0.852
+      },
+      {
+        "year": 2023,
+        "awei_basin_m2": 47000,
+        "rf_basin_m2": 54400,
+        "awei_buf10_m2": 47400,
+        "rf_buf10_m2": 68500,
+        "rf_unclipped_riparian_false_positives_m2": 27300,
+        "diff_buf10_rf_minus_awei_m2": 21100,
+        "diff_in_basin_interior_m2": 7400,
+        "diff_in_10m_edge_buffer_m2": 13700,
+        "iou_rf_vs_awei_buf10": 0.692
+      },
+      {
+        "year": 2024,
+        "awei_basin_m2": 47400,
+        "rf_basin_m2": 51300,
+        "awei_buf10_m2": 47800,
+        "rf_buf10_m2": 57700,
+        "rf_unclipped_riparian_false_positives_m2": 9600,
+        "diff_buf10_rf_minus_awei_m2": 9900,
+        "diff_in_basin_interior_m2": 3900,
+        "diff_in_10m_edge_buffer_m2": 6000,
+        "iou_rf_vs_awei_buf10": 0.8127
+      },
+      {
+        "year": 2025,
+        "awei_basin_m2": 46200,
+        "rf_basin_m2": 45800,
+        "awei_buf10_m2": 46600,
+        "rf_buf10_m2": 47300,
+        "rf_unclipped_riparian_false_positives_m2": 5600,
+        "diff_buf10_rf_minus_awei_m2": 700,
+        "diff_in_basin_interior_m2": -400,
+        "diff_in_10m_edge_buffer_m2": 1100,
+        "iou_rf_vs_awei_buf10": 0.8631
+      },
+      {
+        "year": 2026,
+        "awei_basin_m2": 43600,
+        "rf_basin_m2": 44200,
+        "awei_buf10_m2": 44000,
+        "rf_buf10_m2": 45800,
+        "rf_unclipped_riparian_false_positives_m2": 6600,
+        "diff_buf10_rf_minus_awei_m2": 1800,
+        "diff_in_basin_interior_m2": 600,
+        "diff_in_10m_edge_buffer_m2": 1200,
+        "iou_rf_vs_awei_buf10": 0.8252
+      }
+    ]
+  },
+  "independent_product_corroboration": {
+    "esa_worldcover_comparison": {
+      "2020": {
+        "reference_source": "ESA WorldCover 10m (2020, class 80=water)",
+        "domain": "basin_buf + 250m riparian ring",
+        "AWEI_sh (clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 290,
+          "neg_ref_pixels": 5553,
+          "class_balance_water_pct": 4.96,
+          "overall_accuracy_pct": 98.97,
+          "precision": 0.9915,
+          "recall_sensitivity": 0.8,
+          "specificity": 0.9996,
+          "f1_score": 0.8855,
+          "iou": 0.7945,
+          "cohen_kappa": 0.8802,
+          "confusion_matrix": {
+            "tn": 5551,
+            "fp": 2,
+            "fn": 58,
+            "tp": 232
+          }
+        },
+        "AWEI_sh (unclipped)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 290,
+          "neg_ref_pixels": 5553,
+          "class_balance_water_pct": 4.96,
+          "overall_accuracy_pct": 98.9,
+          "precision": 0.9748,
+          "recall_sensitivity": 0.8,
+          "specificity": 0.9989,
+          "f1_score": 0.8788,
+          "iou": 0.7838,
+          "cohen_kappa": 0.8731,
+          "confusion_matrix": {
+            "tn": 5547,
+            "fp": 6,
+            "fn": 58,
+            "tp": 232
+          }
+        },
+        "MNDWI (clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 290,
+          "neg_ref_pixels": 5553,
+          "class_balance_water_pct": 4.96,
+          "overall_accuracy_pct": 98.97,
+          "precision": 0.9563,
+          "recall_sensitivity": 0.831,
+          "specificity": 0.998,
+          "f1_score": 0.8893,
+          "iou": 0.8007,
+          "cohen_kappa": 0.8839,
+          "confusion_matrix": {
+            "tn": 5542,
+            "fp": 11,
+            "fn": 49,
+            "tp": 241
+          }
+        },
+        "NDWI (clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 290,
+          "neg_ref_pixels": 5553,
+          "class_balance_water_pct": 4.96,
+          "overall_accuracy_pct": 98.8,
+          "precision": 1.0,
+          "recall_sensitivity": 0.7586,
+          "specificity": 1.0,
+          "f1_score": 0.8627,
+          "iou": 0.7586,
+          "cohen_kappa": 0.8566,
+          "confusion_matrix": {
+            "tn": 5553,
+            "fp": 0,
+            "fn": 70,
+            "tp": 220
+          }
+        },
+        "RF (trained on WorldCover 2020, clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 290,
+          "neg_ref_pixels": 5553,
+          "class_balance_water_pct": 4.96,
+          "overall_accuracy_pct": 99.42,
+          "precision": 0.8951,
+          "recall_sensitivity": 1.0,
+          "specificity": 0.9939,
+          "f1_score": 0.9446,
+          "iou": 0.8951,
+          "cohen_kappa": 0.9416,
+          "confusion_matrix": {
+            "tn": 5519,
+            "fp": 34,
+            "fn": 0,
+            "tp": 290
+          }
+        },
+        "RF (trained on WorldCover 2020, unclipped)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 290,
+          "neg_ref_pixels": 5553,
+          "class_balance_water_pct": 4.96,
+          "overall_accuracy_pct": 98.85,
+          "precision": 0.8123,
+          "recall_sensitivity": 1.0,
+          "specificity": 0.9879,
+          "f1_score": 0.8964,
+          "iou": 0.8123,
+          "cohen_kappa": 0.8904,
+          "confusion_matrix": {
+            "tn": 5486,
+            "fp": 67,
+            "fn": 0,
+            "tp": 290
+          }
+        }
+      },
+      "2021": {
+        "reference_source": "ESA WorldCover 10m (2021, class 80=water)",
+        "domain": "basin_buf + 250m riparian ring",
+        "AWEI_sh (clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 208,
+          "neg_ref_pixels": 5635,
+          "class_balance_water_pct": 3.56,
+          "overall_accuracy_pct": 99.16,
+          "precision": 0.8412,
+          "recall_sensitivity": 0.9423,
+          "specificity": 0.9934,
+          "f1_score": 0.8889,
+          "iou": 0.8,
+          "cohen_kappa": 0.8845,
+          "confusion_matrix": {
+            "tn": 5598,
+            "fp": 37,
+            "fn": 12,
+            "tp": 196
+          }
+        },
+        "AWEI_sh (unclipped)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 208,
+          "neg_ref_pixels": 5635,
+          "class_balance_water_pct": 3.56,
+          "overall_accuracy_pct": 98.78,
+          "precision": 0.7686,
+          "recall_sensitivity": 0.9423,
+          "specificity": 0.9895,
+          "f1_score": 0.8467,
+          "iou": 0.7341,
+          "cohen_kappa": 0.8404,
+          "confusion_matrix": {
+            "tn": 5576,
+            "fp": 59,
+            "fn": 12,
+            "tp": 196
+          }
+        },
+        "MNDWI (clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 208,
+          "neg_ref_pixels": 5635,
+          "class_balance_water_pct": 3.56,
+          "overall_accuracy_pct": 98.13,
+          "precision": 0.6656,
+          "recall_sensitivity": 0.9567,
+          "specificity": 0.9823,
+          "f1_score": 0.785,
+          "iou": 0.6461,
+          "cohen_kappa": 0.7756,
+          "confusion_matrix": {
+            "tn": 5535,
+            "fp": 100,
+            "fn": 9,
+            "tp": 199
+          }
+        },
+        "NDWI (clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 208,
+          "neg_ref_pixels": 5635,
+          "class_balance_water_pct": 3.56,
+          "overall_accuracy_pct": 99.11,
+          "precision": 0.8482,
+          "recall_sensitivity": 0.9135,
+          "specificity": 0.994,
+          "f1_score": 0.8796,
+          "iou": 0.7851,
+          "cohen_kappa": 0.875,
+          "confusion_matrix": {
+            "tn": 5601,
+            "fp": 34,
+            "fn": 18,
+            "tp": 190
+          }
+        },
+        "RF (trained on WorldCover 2020, clipped to buf10)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 208,
+          "neg_ref_pixels": 5635,
+          "class_balance_water_pct": 3.56,
+          "overall_accuracy_pct": 98.43,
+          "precision": 0.7117,
+          "recall_sensitivity": 0.9375,
+          "specificity": 0.986,
+          "f1_score": 0.8091,
+          "iou": 0.6794,
+          "cohen_kappa": 0.8011,
+          "confusion_matrix": {
+            "tn": 5556,
+            "fp": 79,
+            "fn": 13,
+            "tp": 195
+          }
+        },
+        "RF (trained on WorldCover 2020, unclipped)": {
+          "n_pixels": 5843,
+          "pos_ref_pixels": 208,
+          "neg_ref_pixels": 5635,
+          "class_balance_water_pct": 3.56,
+          "overall_accuracy_pct": 97.4,
+          "precision": 0.5838,
+          "recall_sensitivity": 0.9375,
+          "specificity": 0.9753,
+          "f1_score": 0.7196,
+          "iou": 0.562,
+          "cohen_kappa": 0.7067,
+          "confusion_matrix": {
+            "tn": 5496,
+            "fp": 139,
+            "fn": 13,
+            "tp": 195
+          }
+        }
+      }
+    },
+    "io_lulc_pooled_comparison": {
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "reference_source": "Impact Observatory / Esri Annual LULC 10m (class 1=water)",
+      "AWEI_sh (clipped to buf10)": {
+        "n_pixels": 40901,
+        "pos_ref_pixels": 2439,
+        "neg_ref_pixels": 38462,
+        "class_balance_water_pct": 5.96,
+        "overall_accuracy_pct": 98.49,
+        "precision": 0.9375,
+        "recall_sensitivity": 0.7995,
+        "specificity": 0.9966,
+        "f1_score": 0.863,
+        "iou": 0.7591,
+        "cohen_kappa": 0.8551,
+        "confusion_matrix": {
+          "tn": 38332,
+          "fp": 130,
+          "fn": 489,
+          "tp": 1950
+        }
+      },
+      "MNDWI (clipped to buf10)": {
+        "n_pixels": 40901,
+        "pos_ref_pixels": 2439,
+        "neg_ref_pixels": 38462,
+        "class_balance_water_pct": 5.96,
+        "overall_accuracy_pct": 98.25,
+        "precision": 0.8621,
+        "recall_sensitivity": 0.8405,
+        "specificity": 0.9915,
+        "f1_score": 0.8512,
+        "iou": 0.7409,
+        "cohen_kappa": 0.8418,
+        "confusion_matrix": {
+          "tn": 38134,
+          "fp": 328,
+          "fn": 389,
+          "tp": 2050
+        }
+      },
+      "NDWI (clipped to buf10)": {
+        "n_pixels": 40901,
+        "pos_ref_pixels": 2439,
+        "neg_ref_pixels": 38462,
+        "class_balance_water_pct": 5.96,
+        "overall_accuracy_pct": 98.33,
+        "precision": 0.9554,
+        "recall_sensitivity": 0.7556,
+        "specificity": 0.9978,
+        "f1_score": 0.8439,
+        "iou": 0.7299,
+        "cohen_kappa": 0.8352,
+        "confusion_matrix": {
+          "tn": 38376,
+          "fp": 86,
+          "fn": 596,
+          "tp": 1843
+        }
+      },
+      "RF (trained on WorldCover 2020, clipped to buf10)": {
+        "n_pixels": 40901,
+        "pos_ref_pixels": 2439,
+        "neg_ref_pixels": 38462,
+        "class_balance_water_pct": 5.96,
+        "overall_accuracy_pct": 97.87,
+        "precision": 0.784,
+        "recall_sensitivity": 0.8868,
+        "specificity": 0.9845,
+        "f1_score": 0.8322,
+        "iou": 0.7127,
+        "cohen_kappa": 0.8209,
+        "confusion_matrix": {
+          "tn": 37866,
+          "fp": 596,
+          "fn": 276,
+          "tp": 2163
+        }
+      }
+    },
+    "sentinel1_sar_corroboration": {
+      "reference_source": "Sentinel-1 C-band SAR RTC (VV < -16 dB) inside basin_buf",
+      "AWEI_sh vs Sentinel-1 SAR": {
+        "n_pixels": 7810,
+        "pos_ref_pixels": 1837,
+        "neg_ref_pixels": 5973,
+        "class_balance_water_pct": 23.52,
+        "overall_accuracy_pct": 72.75,
+        "precision": 0.4604,
+        "recall_sensitivity": 0.9216,
+        "specificity": 0.6678,
+        "f1_score": 0.6141,
+        "iou": 0.4431,
+        "cohen_kappa": 0.4377,
+        "confusion_matrix": {
+          "tn": 3989,
+          "fp": 1984,
+          "fn": 144,
+          "tp": 1693
+        }
+      },
+      "RF vs Sentinel-1 SAR": {
+        "n_pixels": 7810,
+        "pos_ref_pixels": 1837,
+        "neg_ref_pixels": 5973,
+        "class_balance_water_pct": 23.52,
+        "overall_accuracy_pct": 62.6,
+        "precision": 0.3811,
+        "recall_sensitivity": 0.9461,
+        "specificity": 0.5275,
+        "f1_score": 0.5434,
+        "iou": 0.373,
+        "cohen_kappa": 0.313,
+        "confusion_matrix": {
+          "tn": 3151,
+          "fp": 2822,
+          "fn": 99,
+          "tp": 1738
+        }
+      },
+      "per_year": [
+        {
+          "year": 2016,
+          "s1_vv_lt_m16db_m2": 6100,
+          "s2_awei_buf10_m2": 21300,
+          "rf_buf10_m2": 29300,
+          "iou_awei_vs_sar": 0.2455
+        },
+        {
+          "year": 2017,
+          "s1_vv_lt_m16db_m2": 18800,
+          "s2_awei_buf10_m2": 23500,
+          "rf_buf10_m2": 39200,
+          "iou_awei_vs_sar": 0.3824
+        },
+        {
+          "year": 2018,
+          "s1_vv_lt_m16db_m2": 12200,
+          "s2_awei_buf10_m2": 24900,
+          "rf_buf10_m2": 32600,
+          "iou_awei_vs_sar": 0.4269
+        },
+        {
+          "year": 2019,
+          "s1_vv_lt_m16db_m2": 12200,
+          "s2_awei_buf10_m2": 23900,
+          "rf_buf10_m2": 34800,
+          "iou_awei_vs_sar": 0.4917
+        },
+        {
+          "year": 2020,
+          "s1_vv_lt_m16db_m2": 10300,
+          "s2_awei_buf10_m2": 23400,
+          "rf_buf10_m2": 32400,
+          "iou_awei_vs_sar": 0.428
+        },
+        {
+          "year": 2021,
+          "s1_vv_lt_m16db_m2": 11800,
+          "s2_awei_buf10_m2": 23300,
+          "rf_buf10_m2": 27400,
+          "iou_awei_vs_sar": 0.3765
+        },
+        {
+          "year": 2022,
+          "s1_vv_lt_m16db_m2": 24300,
+          "s2_awei_buf10_m2": 41600,
+          "rf_buf10_m2": 41000,
+          "iou_awei_vs_sar": 0.5219
+        },
+        {
+          "year": 2023,
+          "s1_vv_lt_m16db_m2": 21500,
+          "s2_awei_buf10_m2": 47400,
+          "rf_buf10_m2": 68500,
+          "iou_awei_vs_sar": 0.4384
+        },
+        {
+          "year": 2024,
+          "s1_vv_lt_m16db_m2": 20800,
+          "s2_awei_buf10_m2": 47800,
+          "rf_buf10_m2": 57700,
+          "iou_awei_vs_sar": 0.4322
+        },
+        {
+          "year": 2025,
+          "s1_vv_lt_m16db_m2": 23800,
+          "s2_awei_buf10_m2": 46600,
+          "rf_buf10_m2": 47300,
+          "iou_awei_vs_sar": 0.4979
+        },
+        {
+          "year": 2026,
+          "s1_vv_lt_m16db_m2": 21900,
+          "s2_awei_buf10_m2": 44000,
+          "rf_buf10_m2": 45800,
+          "iou_awei_vs_sar": 0.4943
+        }
+      ]
+    }
+  },
+  "exploratory_yolo_audit": {
+    "status": "EXPLORATORY_DEMOTED_FROM_PRIMARY_STUDY",
+    "recommendation": "Demote YOLOv8s-Seg from primary quantitative water mapping: produces 0 detections in 8/11 years (recall=0.2837, IoU=0.275) because 10m RGB lacks SWIR water absorption and external Colab dataset (/content/jaldrishti_high_precision_dataset/dataset.yaml) suffers domain shift.",
+    "preprocessing_audit": {
+      "channel_order": "RGB (B04, B03, B02) scaled by 3.5x to uint8 [0, 255]",
+      "resizing": "Bilinear upscale from (108, 66) -> (640, 640); nearest-neighbor back-projection to 10m grid",
+      "nms": "conf=0.25, iou=0.70"
+    },
+    "checkpoint_val_metrics": {
+      "metrics/precision(B)": 0.80778,
+      "metrics/recall(B)": 0.61606,
+      "metrics/mAP50(B)": 0.70778,
+      "metrics/mAP50-95(B)": 0.47014,
+      "metrics/precision(M)": 0.79963,
+      "metrics/recall(M)": 0.57173,
+      "metrics/mAP50(M)": 0.63986,
+      "metrics/mAP50-95(M)": 0.31314,
+      "val/box_loss": 1.22694,
+      "val/seg_loss": 2.01648,
+      "val/cls_loss": 0.99313,
+      "val/dfl_loss": 1.02296,
+      "val/sem_loss": 0.0,
+      "fitness": 0.78328
+    },
+    "aggregate_vs_awei": {
+      "n_pixels": 78408,
+      "pos_ref_pixels": 3677,
+      "neg_ref_pixels": 74731,
+      "class_balance_water_pct": 4.69,
+      "overall_accuracy_pct": 96.49,
+      "precision": 0.8999,
+      "recall_sensitivity": 0.2837,
+      "specificity": 0.9984,
+      "f1_score": 0.4313,
+      "iou": 0.275,
+      "cohen_kappa": 0.4183,
+      "confusion_matrix": {
+        "tn": 74615,
+        "fp": 116,
+        "fn": 2634,
+        "tp": 1043
+      }
+    },
+    "per_year": [
+      {
+        "year": 2016,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 21300,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2017,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 23500,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2018,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 24900,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2019,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 23900,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2020,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 23400,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2021,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 23300,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2022,
+        "detections_conf_025": 2,
+        "max_confidence": 0.5048,
+        "yolo_area_m2": 43600,
+        "awei_area_m2": 41600,
+        "iou_vs_awei": 0.8013
+      },
+      {
+        "year": 2023,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 47400,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2024,
+        "detections_conf_025": 0,
+        "max_confidence": 0.0,
+        "yolo_area_m2": 0,
+        "awei_area_m2": 47800,
+        "iou_vs_awei": 0.0
+      },
+      {
+        "year": 2025,
+        "detections_conf_025": 2,
+        "max_confidence": 0.6429,
+        "yolo_area_m2": 47900,
+        "awei_area_m2": 46600,
+        "iou_vs_awei": 0.8529
+      },
+      {
+        "year": 2026,
+        "detections_conf_025": 1,
+        "max_confidence": 0.652,
+        "yolo_area_m2": 24400,
+        "awei_area_m2": 44000,
+        "iou_vs_awei": 0.5033
+      }
+    ]
+  }
+}

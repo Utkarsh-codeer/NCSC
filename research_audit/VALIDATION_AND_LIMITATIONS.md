@@ -1,21 +1,27 @@
-# JalDrishti — Validation Status, Remaining Gaps & Limitations (`VALIDATION_AND_LIMITATIONS.md`)
-
-## 1. Post-Remediation Validation Status
-
-| Criterion | Current Status | Notes |
-| :--- | :--- | :--- |
-| **Authoritative spatial clipping** | `IMPLEMENTED AND VERIFIED` | Clipped to OSM twin reservoirs (`ways 33099232, 33099233`, `54,420.95 m²`). |
-| **Radiometric & cloud QA** | `IMPLEMENTED AND VERIFIED` | ESA PB $\ge 04.00$ `-0.1` offset applied; pixel-level `SCL` masking applied ($\ge 90\%$ clear AOI). |
-| **Multi-index & cross-sensor checks** | `IMPLEMENTED AND VERIFIED` | `AWEI_sh`, `MNDWI`, `NDWI`, `NDVI`, `NDBI`, plus JRC GSW & Landsat C2 L2 cross-check. |
-| **Non-circular ML & CV benchmarking** | `IMPLEMENTED AND VERIFIED` | Raw 6-band RF temporal holdout & real Moti Jheel RGB `YOLOv8s-Seg` eval completed. |
-| **Automated test suite** | `IMPLEMENTED AND VERIFIED` | 24/24 `pytest` tests pass. |
-| **Field DGPS perimeter & bathymetry** | `NOT FOUND` | Cannot be fabricated programmatically; physical site visit required. |
-| **Manual high-res confusion matrix** | `NOT FOUND` | No sub-meter drone/aerial labels exist; benchmarks use `AWEI_sh` / JRC GSW proxies. |
-| **Primary social / IKS survey data** | `NOT FOUND` | `iks_interviews.csv` is template data (`verified_field_data: false`) and excluded. |
+# JalDrishti — Validation Status & Limitations (`VALIDATION_AND_LIMITATIONS.md`)
 
 ---
 
-## 2. Specific Technical & Scientific Nuances Observed
-1. **Landsat 2023 Scene (`LE07`):** In `cross_sensor_validation.json`, the lowest-cloud Landsat C2 L2 scene selected in Oct–Dec 2023 was Landsat 7 (`LE07_L2SP_144042_20231212_02_T1`), which carries SLC-off scan-line gaps. Filtering strictly to `landsat-8`/`landsat-9` is recommended for future extensions.
-2. **2022 Step-Change Interpretation:** Because Pettitt's test identifies an abrupt structural shift in 2022 (`23,567` $\to$ `45,200 m²`) driven by the South compartment refilling, simple linear projections (`future_projections.py`) exceed the `54,421 m²` basin ceiling by 2029 and are therefore explicitly clamped (`projections_basin_bounded_m2`).
-3. **YOLOv8s-Seg Domain Mismatch:** Even with `numpy==1.26.4` enabling inference, the Colab-trained RGB model failed to detect Moti Jheel in 8 of 11 years (`Recall = 0.279`), confirming it should be reported strictly as a negative/baseline RGB comparison rather than an operational detector.
+## 1. Module F & J Verification Matrix
+
+| Requirement / Gap | Current Status | Details & Evidence |
+| :--- | :--- | :--- |
+| Authoritative `EPSG:32644` twin-compartment masks | `IMPLEMENTED AND VERIFIED` | `jaldrishti/spatial.py`; zero overlap between compartments or buffer vs riparian ring |
+| S2 PB `>= 04.00` offset, `SCL` masking & 418-scene audit | `IMPLEMENTED AND VERIFIED` | `sentinel2_acquisition_inventory.json` (`44/44` clear distinct dates, `aoi_clear_fraction=1.0`) |
+| Landsat 8/9 (`2022–2026`, no `LE07`) & JRC GSW | `IMPLEMENTED AND VERIFIED` | `cross_sensor_validation.json`; confirms pre-refill baseline & 2022–2026 high state |
+| ESA WorldCover, IO LULC & Sentinel-1 SAR RTC | `IMPLEMENTED AND VERIFIED` | Independent EO corroboration (`AWEI_sh IoU=0.7591` vs IO LULC; S1 confirms 2022 South fill) |
+| Non-circular RF retraining & RF–AWEI reconciliation | `IMPLEMENTED BUT UNVALIDATED` (EO proxy only) | Trained on WorldCover 2020, tested 2021 (`IoU=0.5620`, `Kappa=0.7067`) |
+| Exploratory `YOLOv8s-Seg` audit | `IMPLEMENTED AND VERIFIED` (demoted) | `Recall=0.2837, IoU=0.2750` (0 detections in 8/11 years) |
+| Stratified `n=300` reference sampling protocol | `PARTIALLY IMPLEMENTED` (awaiting labels) | `data/validation/stratified_reference_protocol.{csv,geojson}` exported (`75 × 4` strata) |
+| Automated unit, integration & regression QA (`T1–T10`) | `IMPLEMENTED AND VERIFIED` | **32/32 `pytest` tests pass** (`test_research_qa.py` + core tests) |
+| In-situ field DGPS perimeter, bathymetry & water quality | `NOT FOUND` | Retrospective `2016–2026` fieldwork impossible; current field survey needed |
+| Blind manual VHR photo-interpretation labels | `NOT FOUND` | `LIM-02`: Protocol generated, awaiting independent human visual analyst |
+| Verified stakeholder / IKS transcripts | `NOT FOUND` (Excluded) | `LIM-08`: Template interviews excluded; non-causal framing enforced |
+
+---
+
+## 2. Summary of Key Scientific Constraints (`LIM-01` – `LIM-08`)
+1. **No Field Ground Truth (`LIM-01`, `LIM-02`):** Agreement statistics strictly reflect inter-sensor / EO-product consistency rather than in-situ field measurements.
+2. **Mixed-Pixel Boundary Uncertainty (`LIM-03`):** Reported explicitly as `±320–572 m²` RSS (`±2,050–6,550 m²` coherent bound) per composite.
+3. **No Volumetric Capacity (`LIM-04`):** OSM polygons (`54,420.95 m²`) represent surface footprint only, not bathymetric storage capacity.
+4. **No Unverified Forecasts or Causal Overclaims (`LIM-05`, `LIM-06`, `Module K`):** `future_projections` (`2027–2035`), `annual_loss_pct`, and speculative human/water-quality claims were purged from primary deliverables.

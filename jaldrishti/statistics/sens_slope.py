@@ -1,65 +1,66 @@
 """
-Sen's Slope Robust Estimator Module (Sen, 1968).
-Calculates the median rate of change (m^2/year or percentage/year) across all pairwise points,
-providing an outlier-resistant alternative to ordinary least squares linear regression.
+Sen's Slope Robust Estimator Module (Sen, 1968; Gilbert, 1987).
+Calculates median rate of change, annual percentage change relative to baseline,
+and non-parametric 95% confidence interval bounds.
 """
 
-from typing import Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 import numpy as np
+from scipy import stats
 
 
 def compute_sens_slope(
     time_series: Union[List[float], np.ndarray],
     time_intervals: Optional[Union[List[float], np.ndarray]] = None,
     baseline_area: Optional[float] = None,
-) -> Dict[str, float]:
+    alpha: float = 0.05,
+) -> Dict[str, Any]:
     """
-    Calculate Sen's slope estimator.
-
-    Parameters:
-        time_series (Union[List[float], np.ndarray]): 1D array of area values (e.g. m^2).
-        time_intervals (Optional[Union[List[float], np.ndarray]]): Time steps (e.g. years [2016, 2017, ...]).
-            If None, uses unit time steps [0, 1, 2, ...].
-        baseline_area (Optional[float]): Baseline initial area to calculate annual percentage loss.
-
-    Returns:
-        Dict containing:
-            - slope: Median rate of change per unit time (e.g. m^2/year)
-            - annual_loss_pct: Annual percentage change relative to baseline
-            - n_pairwise_slopes: Total number of pairwise slopes computed
+    Calculate Sen's slope estimator and non-parametric confidence interval.
+    Note (Module K3): Uses 'annual_change_pct' (signed +/- %/yr) rather than 'annual_loss_pct'.
     """
     y = np.asarray(time_series, dtype=np.float64)
-    n = len(y)
-
-    if n < 2:
-        raise ValueError("At least 2 points required to compute Sen's slope.")
-
     if time_intervals is None:
-        t = np.arange(n, dtype=np.float64)
+        t = np.arange(len(y), dtype=np.float64)
     else:
         t = np.asarray(time_intervals, dtype=np.float64)
-        if len(t) != n:
+        if len(t) != len(y):
             raise ValueError("time_intervals must have same length as time_series.")
+
+    valid = ~np.isnan(y)
+    y = y[valid]
+    t = t[valid]
+    n = len(y)
+    if n < 2:
+        raise ValueError("At least 2 valid points required to compute Sen's slope.")
 
     pairwise_slopes = []
     for k in range(n - 1):
         for j in range(k + 1, n):
             dt = t[j] - t[k]
             if dt != 0:
-                dy = y[j] - y[k]
-                pairwise_slopes.append(dy / dt)
+                pairwise_slopes.append(float((y[j] - y[k]) / dt))
 
-    if len(pairwise_slopes) == 0:
-        sen_slope = 0.0
-    else:
-        sen_slope = float(np.median(pairwise_slopes))
+    slopes_arr = np.sort(np.asarray(pairwise_slopes, dtype=np.float64))
+    N = len(slopes_arr)
+    sen_slope = float(np.median(slopes_arr)) if N > 0 else 0.0
 
-    # Calculate percentage loss if baseline is provided
+    # Gilbert (1987) / Sen (1968) rank-based 95% confidence interval
+    var_s = (n * (n - 1) * (2 * n + 5)) / 18.0
+    z_crit = float(stats.norm.ppf(1.0 - alpha / 2.0))
+    c_alpha = z_crit * np.sqrt(var_s)
+    m1 = max(0, int(np.floor((N - c_alpha) / 2.0)))
+    m2 = min(N - 1, int(np.ceil((N + c_alpha) / 2.0)))
+    ci_lower = float(slopes_arr[m1]) if N > 0 else 0.0
+    ci_upper = float(slopes_arr[m2]) if N > 0 else 0.0
+
     base = baseline_area if baseline_area is not None else float(y[0])
-    annual_loss_pct = float((sen_slope / base) * 100.0) if base > 0 else 0.0
+    annual_change_pct = float((sen_slope / base) * 100.0) if base > 0 else 0.0
 
     return {
         "sens_slope": sen_slope,
-        "annual_loss_pct": annual_loss_pct,
-        "n_pairwise_slopes": len(pairwise_slopes),
+        "ci_95_lower": ci_lower,
+        "ci_95_upper": ci_upper,
+        "annual_change_pct": annual_change_pct,
+        "n_pairwise_slopes": N,
     }

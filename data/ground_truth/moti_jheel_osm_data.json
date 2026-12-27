@@ -6,19 +6,22 @@
       33099232,
       33099233
     ],
-    "fetched_at": "2026-12-27T17:55:19.092780+00:00",
+    "metric_crs": "EPSG:32644",
+    "fetched_at": "2026-12-27T18:20:14.870466+00:00",
     "api": "Overpass API (overpass-api.de)",
-    "data_source": "OpenStreetMap contributors (ODbL)",
+    "attribution": "\u00a9 OpenStreetMap contributors (ODbL)",
+    "license": "ODbL 1.0",
     "is_synthetic_fallback": false,
     "ground_truth_status": "OSM_VECTOR_REFERENCE_NOT_FIELD_DGPS",
-    "total_mapped_basin_area_m2": 54420.95,
+    "osm_mapped_basin_area_m2": 54420.95,
     "compartments": [
       {
         "way_id": 33099232,
         "label": "south_compartment",
         "node_count": 6,
-        "area_m2": 26527.62,
-        "perimeter_m": 736.62,
+        "area_m2": 26527.6155,
+        "perimeter_m": 736.6201,
+        "is_valid": true,
         "centroid_lat": 26.474752,
         "centroid_lon": 80.313932
       },
@@ -26,8 +29,9 @@
         "way_id": 33099233,
         "label": "north_compartment",
         "node_count": 13,
-        "area_m2": 27893.33,
-        "perimeter_m": 864.47,
+        "area_m2": 27893.3336,
+        "perimeter_m": 864.4738,
+        "is_valid": true,
         "centroid_lat": 26.477375,
         "centroid_lon": 80.314136
       }
@@ -37,7 +41,7 @@
     "version": 0.6,
     "generator": "Overpass API via overpass-rust v.0.3.6",
     "osm3s": {
-      "timestamp_osm_base": "2026-12-27T17:53:50Z",
+      "timestamp_osm_base": "2026-12-27T18:18:08Z",
       "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
     },
     "elements": [

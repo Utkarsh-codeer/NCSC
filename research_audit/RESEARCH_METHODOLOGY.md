@@ -4,50 +4,39 @@
 
 ## A. Study Area and Research Context
 
-**Study Site:** Moti Jheel, Kanpur Nagar, Uttar Pradesh, India ($26.4761^\circ\text{N}, 80.3141^\circ\text{E}$; UTM Zone 44N / `EPSG:32644`).  
-**Spatial Domain:** Twin engineered reservoir compartments mapped in OpenStreetMap (`way 33099232` South compartment: `26,527.6 m²`; `way 33099233` North compartment: `27,893.3 m²`; combined vector area: `54,420.95 m²`), buffered by $10\text{ m}$ (`710` 10m pixels = `71,000 m²`) for shoreline edge pixels, plus an annular $250\text{ m}$ riparian ring (`5,133` pixels) for surrounding urban land-cover context.
+**Study Site:** Moti Jheel, Kanpur Nagar, Uttar Pradesh, India (`26.4761°N, 80.3141°E`; UTM Zone 44N / `EPSG:32644`).  
+**Spatial Domain:** Two mapped reservoir compartments in OpenStreetMap (`way 33099232` South: `26,527.62 m²` / `266` 10 m pixels; `way 33099233` North: `27,893.33 m²` / `283` pixels; combined basin: `54,420.95 m²` / `549` pixels), buffered by `10.0 m` (`shoreline_buffer_10m`, `710 px`) to accommodate mixed boundary pixels, plus a strictly disjoint `250 m` annular riparian ring (`5,133 px`) for urban `NDVI` and `NDBI` diagnostics (`buffer_riparian_overlap_m2 = 0.0`).
 
 ---
 
 ## B. Materials and Methods
 
-### B.1 Data Acquisition & Harmonization
-1. **Sentinel-2 MSI Level-2A (`fetch_real_water_areas.py`):** Accessed via Microsoft Planetary Computer STAC (`sentinel-2-l2a`). Bands `B02, B03, B04, B08` (10 m) and `B11, B12, SCL` (20 m, nearest-resampled to 10 m) are streamed dynamically using STAC `proj:transform`. ESA Processing Baseline $\ge 04.00$ (`-0.1` reflectance offset) is harmonized via `harmonize_s2_l2a_reflectance()`.
-2. **Cloud Masking & Seasonal Compositing:** Pixel-level `mask_s2_clouds_scl()` excludes classes `[0, 1, 3, 8, 9, 10, 11]`. Only scenes with $\ge 90\%$ clear pixels in the AOI are accepted; per-pixel median composites of 2 scenes per season are constructed for **Pre-Monsoon (MAM)** and **Post-Monsoon (OND)** for every year **2016–2026** (22 seasonal composites, 44 scenes).
-3. **Reference & Cross-Sensor Datasets:** **JRC Global Surface Water (`jrc-gsw`)** tile `80E_30Nv1_3_2020` and **USGS Landsat Collection 2 Level-2 (`landsat-c2-l2`)** post-monsoon scenes (2022–2026, masked via `QA_PIXEL` bits 1–4 and scaled via `DN * 0.0000275 - 0.2`).
-4. **Meteorology (`fetch_real_rainfall.py`):** **NASA POWER MERRA-2** monthly `PRECTOTCORR` (JJAS cumulative mm), `T2M` (°C), and `RH2M` (%) for all 11 years **2016–2026** (no mean imputation needed).
-
-### B.2 Spectral Indices & Classification
-- **Water Extraction:** `NDWI` (McFeeters, 1996), `MNDWI` (Xu, 2006), and shadow-eliminated `AWEI_sh` (Feyisa et al., 2014; primary indicator inside basin + 10 m buffer).
-- **Riparian Land Cover:** `NDVI` and `NDBI` averaged across the 250 m riparian ring.
-- **ML Evaluation (`evaluate_ml_models.py`):** Non-circular temporal holdout (`MultiSpectralRandomForest`, 100 trees, raw 6 BOA bands trained on 2016–2021, tested on all 58,430 valid pixels of 2022–2026) and `YOLOv8s-Seg` inference on 2016–2026 Moti Jheel RGB crops.
-
-### B.3 Statistical Analysis (`run_real_data_analysis.py`)
-- Original Mann-Kendall, **Hamed & Rao (1998)** autocorrelation-modified Mann-Kendall, **Hirsch-Slack-Smith (1982) Seasonal Mann-Kendall**, **Sen's slope**, **Pettitt (1979) change-point test**, Pearson/Spearman climate correlations, and **multiple OLS climate regression** (`JJAS rain + JJAS T2M + Post-Monsoon RH2M`). All tests run strictly on observed 2016–2026 composites (zero extrapolated points).
+1. **Sentinel-2 L2A Acquisition & Harmonization (`fetch_real_water_areas.py`):** Queries Planetary Computer STAC (`sentinel-2-l2a`) across Pre-Monsoon (`MAM`) and Post-Monsoon (`OND`) for `2016–2026`. Logs all `418` candidate products (`sentinel2_acquisition_inventory.json`), deduplicates same-day orbital overlaps, harmonizes ESA Processing Baseline `>= 04.00` (`-0.1` offset), excludes `SCL` classes `[0, 1, 3, 8, 9, 10, 11]`, enforces `>= 90%` clear AOI pixels, and builds 2-date median composites (`44` scenes accepted, `aoi_clear_fraction = 1.0`).
+2. **Primary Water Extraction & Uncertainty (`spectral_indices.py`, `spatial.py`):** Evaluates `AWEI_sh > 0.0` (Feyisa et al., 2014) inside `buf10` alongside `MNDWI`, `NDWI`, unbuffered `basin`, mixed-pixel shoreline uncertainty ($\sigma_{\text{RSS}} = 50\sqrt{N_{\text{edge}}}$ and $\Delta_{\text{bound}} = 50 N_{\text{edge}}$), and threshold envelopes (`-0.10` to `+0.10`).
+3. **Cross-Sensor Corroboration (`independent_reference_layers.npz`):** Benchmarks against **JRC GSW v1.3 (`1984–2020`)**, **ESA WorldCover (`2020–2021`)**, **IO Annual LULC (`2017–2023`)**, **USGS Landsat 8/9 C2 L2 (`2022–2026`, excluding `LE07`)**, and **Sentinel-1 C-band SAR RTC (`2016–2026` OND, `VV < -16 dB`)**.
+4. **Statistical & Climate Suite (`run_real_data_analysis.py`):** Executes original MK, Hamed-Rao modified MK with small-sample deflation check, Seasonal MK (`pre + post`), Sen's slope with Gilbert (1987) 95% CIs, Pettitt (1979) change-point detection, Holm-Bonferroni FWER control across `6` series, NASA POWER antecedent rainfall correlations (`JJAS`, `JAS`, `ON`, `HydroYear`), and 4-predictor OLS (`VIF`, `Durbin-Watson`, `Shapiro-Wilk`).
+5. **Machine Learning Audit (`evaluate_ml_models.py`):** Retrains `MultiSpectralRandomForest` non-circularly on `6` raw BOA bands using WorldCover `2020` (`tested 2021` + IO LULC `2017–2023`), resolves RF–AWEI spatial leakage, exports an `n = 300` stratified sampling protocol, and benchmarks `YOLOv8s-Seg`.
 
 ---
 
-## C. Verified Results
+## C. Verified Results (`2016–2026`, Strictly Observed)
 
-1. **Two-Compartment Dynamics (Post-Monsoon `AWEI_sh`, `buf10`):**
-   - **2016–2021 Regime:** Total area remained between `21,300 m²` (2016) and `26,800 m²` (2018), with the **South compartment (`way 33099232`) holding `0 m²` open water from 2019–2021** (and `0 m²` in all Pre-Monsoon seasons 2016–2022).
-   - **2022–2026 Regime:** Between May 2022 (`16,900 m²`) and Dec 2022 (`42,300 m²`), the South compartment refilled (`19,300 m²` in 2022, peaking at `23,300 m²` in 2024, `18,200 m²` in 2026), lifting total post-monsoon area to `42,200–47,800 m²`.
-2. **Trend & Change-Point Statistics (2016–2026):**
-   - **Post-Monsoon Hamed-Rao Modified MK:** $Z^* = +2.1798$, $p^* = 0.02927$, $\tau = +0.5273$ (`lag1_rank_autocorr = 0.379`, variance correction `1.0`).
-   - **Pre-Monsoon Hamed-Rao Modified MK:** $Z^* = +2.2645$, $p^* = 0.02354$, $\tau = +0.5455$.
-   - **Seasonal Mann-Kendall (Pre + Post):** $Z = +3.1976$, $p = 0.00139$, Seasonal Sen's Slope $= +2,781.7\text{ m}^2/\text{yr}$.
-   - **Pettitt Change-Point (Post-Monsoon):** **2022** ($K_T = 30.0, p = 0.0485$), shifting mean area from `23,566.7 m²` (2016–2021) to `45,200.0 m²` (2022–2026, $+91.8\%$).
-3. **Climate Attribution:**
-   - **JJAS Rainfall vs. Water Area:** $r = -0.0600$ ($p = 0.8610$, $R^2 = 0.0036$), Spearman $\rho = 0.0000$ ($p = 1.000$).
-   - **Multivariate Climate OLS (`Rain + Temp + RH`):** $R^2 = 0.3603$, Adjusted $R^2 = 0.0861$, $F = 1.314$, $p = 0.3435$ (**not statistically significant**).
-4. **Riparian Context & Cross-Sensor Validation:**
-   - **250 m Riparian Ring:** `NDVI` shows a significant increase ($Z^* = +3.737, p^* = 0.00019$, mean `0.269` $\to$ `0.341`), while `NDBI` shows no significant trend ($Z^* = -0.934, p^* = 0.3502$).
-   - **JRC GSW (1984–2020):** Basin extent $= 23,200\text{ m}^2$, matching the pre-2022 Sentinel-2 baseline (`21,300–26,800 m²`).
-   - **Landsat C2 L2 vs. Sentinel-2 MNDWI (2022–2026):** `2022` (`44,800` vs `44,800 m²`, diff `0`), `2024` (`47,800` vs `53,900 m²`), `2025` (`46,000` vs `50,500 m²`), `2026` (`37,600` vs `44,000 m²`); note 2023 used `LE07` (`64,300` vs `57,100 m²`).
+1. **Surface-Water Dynamics (`AWEI_sh > 0.0`, `buf10`, `± RSS edge`):**
+   - **Post-Monsoon (`OND`):** `21,300 ± 466` (`2016`), `23,500 ± 430` (`2017`), `24,900 ± 458` (`2018`), `23,900 ± 412` (`2019`), `23,400 ± 415` (`2020`), `23,300 ± 403` (`2021`), **`41,600 ± 568`** (`2022`), `47,400 ± 572` (`2023`), **`47,800 ± 570`** (`2024`), `46,600 ± 568` (`2025`), `44,000 ± 561 m²` (`2026`).
+   - **Pre-Monsoon (`MAM`):** `16,900 ± 387` (`2016`), `9,500 ± 320` (`2017`), `20,800 ± 400` (`2018`), `21,000 ± 403` (`2019`), `21,400 ± 424` (`2020`), `17,300 ± 412` (`2021`), `18,600 ± 427` (`2022`), `42,200 ± 559` (`2023`), `41,700 ± 561` (`2024`), **`44,400 ± 570`** (`2025`), `36,300 ± 550 m²` (`2026`).
+   - **South vs. North Compartment Asymmetry (`OND`):** North persisted across all years (`12,000` in `2016`, `21,500–24,100 m²` in `2017–2026`), whereas South dropped to `0 m²` during `2019–2021` OND (corroborated by S1 SAR `0–2,200 m²`) before filling sharply to `18,100 m²` in `2022` and `19,600–23,300 m²` in `2023–2026`.
+2. **Trend, Change-Point & Sensitivity Robustness:**
+   - **Seasonal MK (`n = 22`):** $Z = +3.358, p = 0.000785$, Seasonal Sen `= +2,841.3 m²/yr`.
+   - **Post-Monsoon MK / Sen:** $Z = +2.180, p = 0.02927$, Sen `= +2,871.4 m²/yr` [`95% CI: +400.0 to +4,175.0`]; across all `8` threshold/mask sensitivity runs, Sen stays within `+2,800.0` to `+3,175.0 m²/yr`.
+   - **Pettitt Step-Change:** `2022` ($K = 30.0, p = 0.0485$), shifting mean OND area by **`+94.5%`** (`23,383.3` $\to$ `45,480.0 m²`).
+   - **Holm–Bonferroni FWER:** Across 6 primary annual series, North compartment stays significant (`Holm p = 0.01038`); Riparian `NDVI` (`raw p = 0.0430, Holm p = 0.1289`) and Post-Monsoon `buf10` (`Holm p = 0.1171`) do not survive FWER correction.
+3. **Climate Decoupling & Non-Causality:**
+   - All precipitation windows show null linear/monotone correlation (`JJAS r = -0.074, p = 0.828`; `ON r = +0.189, p = 0.578`; `HydroYr r = -0.006, p = 0.986`); 4-variable OLS is non-significant (`R² = 0.390, Adj R² = -0.017, F p = 0.493`).
+4. **Cross-Sensor Corroboration:**
+   - **`AWEI_sh (buf10)` vs. IO Annual LULC (`2017–2023`, `40,901 px`):** `Acc = 98.49%`, **`F1 = 0.8630`**, **`IoU = 0.7591`**, **`Kappa = 0.8551`** (exceeding WorldCover-trained RF `IoU = 0.7127`).
+   - **Sentinel-1 SAR RTC:** Independently captures the 2022 South compartment jump (`0–2,200 m²` in `2018–2021` $\to$ `12,500 m²` in `2022`).
 
 ---
 
-## D. Remaining Limitations Requiring Physical Fieldwork
-- **No Field DGPS Perimeter or Bathymetry:** Boundaries rely on OSM vectors (`54,420.95 m²`); optical satellites measure surface extent, not volume/depth.
-- **No In-Situ Pixel Ground-Truth Labels:** RF and index benchmarks measure agreement against a multi-spectral `AWEI_sh` proxy rather than physical field survey labels.
-- **No Verified Primary Social Survey Data:** `data/interviews/iks_interviews.csv` remains unverified template data and is excluded from findings.
+## D. Remaining Limitations & Prohibited Inferences
+- Physical fieldwork (`LIM-01`) and blind human photo-interpretation (`LIM-02`) remain absent; unsupported future forecasts (`2027–2035`), volumetric "capacity" wording, and causal operational attribution are excluded (`LIM-04`, `LIM-06`, `LIM-08`).

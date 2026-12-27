@@ -25,7 +25,12 @@ def compute_pettitt_test(
         Dict with change_point_index (1-based split length), change_point_year,
         k_statistic, p_value, is_significant, pre_mean, post_mean, shift_m2, shift_pct.
     """
-    x = np.asarray(time_series, dtype=np.float64)
+    x_raw = np.asarray(time_series, dtype=np.float64)
+    valid = ~np.isnan(x_raw) & ~np.isinf(x_raw)
+    x = x_raw[valid]
+    valid_years = (
+        np.asarray(years)[valid] if years is not None else None
+    )
     T = len(x)
     if T < 5:
         raise ValueError(f"At least 5 observations required for Pettitt test; received {T}.")
@@ -49,7 +54,7 @@ def compute_pettitt_test(
     shift_abs = post_mean - pre_mean
     shift_pct = (shift_abs / pre_mean * 100.0) if pre_mean != 0 else 0.0
 
-    cp_year = int(years[split_len]) if years is not None else split_len
+    cp_year = int(valid_years[split_len]) if valid_years is not None else split_len
 
     return {
         "change_point_split_index": split_len,

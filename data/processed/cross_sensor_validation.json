@@ -1,57 +1,230 @@
 {
   "jrc_gsw": {
     "jrc_tile_id": "80E_30Nv1_3_2020",
+    "temporal_coverage": "1984-2020 (v1.3)",
+    "spatial_resolution_deg": 0.00025,
     "basin_extent_m2": 23200.0,
+    "buf10_extent_m2": 25100.0,
     "basin_permanent_occ50_m2": 5600.0,
     "basin_max_occurrence_pct": 65,
-    "basin_mean_occurrence_pct": 12.82,
     "basin_max_seasonality_months": 12
+  },
+  "esa_worldcover": {
+    "2021": {
+      "item_id": "ESA_WorldCover_10m_2021_v200_N24E078",
+      "basin_water_m2": 20200.0,
+      "buf10_water_m2": 20800.0
+    },
+    "2020": {
+      "item_id": "ESA_WorldCover_10m_2020_v100_N24E078",
+      "basin_water_m2": 26400.0,
+      "buf10_water_m2": 29000.0
+    }
+  },
+  "io_lulc_annual": {
+    "2017": {
+      "item_id": "44R-2017",
+      "basin_water_m2": 25500.0,
+      "buf10_water_m2": 27300.0
+    },
+    "2018": {
+      "item_id": "44R-2018",
+      "basin_water_m2": 30500.0,
+      "buf10_water_m2": 32700.0
+    },
+    "2019": {
+      "item_id": "44R-2019",
+      "basin_water_m2": 26200.0,
+      "buf10_water_m2": 28200.0
+    },
+    "2020": {
+      "item_id": "44R-2020",
+      "basin_water_m2": 29000.0,
+      "buf10_water_m2": 31600.0
+    },
+    "2021": {
+      "item_id": "44R-2021",
+      "basin_water_m2": 24800.0,
+      "buf10_water_m2": 27300.0
+    },
+    "2022": {
+      "item_id": "44R-2022",
+      "basin_water_m2": 38400.0,
+      "buf10_water_m2": 40200.0
+    },
+    "2023": {
+      "item_id": "44R-2023",
+      "basin_water_m2": 50300.0,
+      "buf10_water_m2": 56600.0
+    }
   },
   "landsat_cross_sensor": [
     {
       "year": 2022,
       "landsat_scene_id": "LC08_L2SP_144042_20221202_02_T1",
+      "platform": "landsat-8",
       "landsat_date": "2022-12-02",
       "landsat_mndwi_m2": 44800.0,
       "landsat_ndwi_m2": 18000.0,
-      "sentinel2_mndwi_m2": 44800.0,
-      "abs_diff_m2": 0.0
+      "sentinel2_mndwi_m2": 45900.0,
+      "sentinel2_awei_m2": 41600.0,
+      "diff_mndwi_m2": -1100.0
     },
     {
       "year": 2023,
-      "landsat_scene_id": "LE07_L2SP_144042_20231212_02_T1",
-      "landsat_date": "2023-12-12",
-      "landsat_mndwi_m2": 64300.0,
-      "landsat_ndwi_m2": 28700.0,
+      "landsat_scene_id": "LC09_L2SP_144042_20231026_02_T1",
+      "platform": "landsat-9",
+      "landsat_date": "2023-10-26",
+      "landsat_mndwi_m2": 48100.0,
+      "landsat_ndwi_m2": 36000.0,
       "sentinel2_mndwi_m2": 57100.0,
-      "abs_diff_m2": 7200.0
+      "sentinel2_awei_m2": 47400.0,
+      "diff_mndwi_m2": -9000.0
     },
     {
       "year": 2024,
       "landsat_scene_id": "LC09_L2SP_144042_20241113_02_T1",
+      "platform": "landsat-9",
       "landsat_date": "2024-11-13",
       "landsat_mndwi_m2": 47800.0,
       "landsat_ndwi_m2": 34200.0,
       "sentinel2_mndwi_m2": 53900.0,
-      "abs_diff_m2": 6100.0
+      "sentinel2_awei_m2": 47800.0,
+      "diff_mndwi_m2": -6100.0
     },
     {
       "year": 2025,
       "landsat_scene_id": "LC09_L2SP_144042_20251015_02_T1",
+      "platform": "landsat-9",
       "landsat_date": "2025-10-15",
       "landsat_mndwi_m2": 46000.0,
       "landsat_ndwi_m2": 27900.0,
-      "sentinel2_mndwi_m2": 50500.0,
-      "abs_diff_m2": 4500.0
+      "sentinel2_mndwi_m2": 51600.0,
+      "sentinel2_awei_m2": 46600.0,
+      "diff_mndwi_m2": -5600.0
     },
     {
       "year": 2026,
       "landsat_scene_id": "LC08_L2SP_144042_20261026_02_T1",
+      "platform": "landsat-8",
       "landsat_date": "2026-10-26",
       "landsat_mndwi_m2": 37600.0,
       "landsat_ndwi_m2": 18000.0,
-      "sentinel2_mndwi_m2": 44000.0,
-      "abs_diff_m2": 6400.0
+      "sentinel2_mndwi_m2": 46700.0,
+      "sentinel2_awei_m2": 44000.0,
+      "diff_mndwi_m2": -9100.0
+    }
+  ],
+  "sentinel1_sar_rtc": [
+    {
+      "year": 2016,
+      "n_scenes": 2,
+      "scene_dates": "2016-12-29;2016-12-17",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20161229T003555_20161229T003620_014587_017B51_rtc;S1A_IW_GRDH_1SDV_20161217T003556_20161217T003621_014412_0175D7_rtc",
+      "sar_vv_lt_m16db_m2": 6100.0,
+      "sar_vh_lt_m22db_m2": 5300.0,
+      "south_vv_lt_m16db_m2": 1000.0,
+      "north_vv_lt_m16db_m2": 5100.0
+    },
+    {
+      "year": 2017,
+      "n_scenes": 2,
+      "scene_dates": "2017-12-28;2017-12-24",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20171228T123807_20171228T123832_019903_021E12_rtc;S1A_IW_GRDH_1SDV_20171224T003603_20171224T003628_019837_021BF4_rtc",
+      "sar_vv_lt_m16db_m2": 18800.0,
+      "sar_vh_lt_m22db_m2": 2700.0,
+      "south_vv_lt_m16db_m2": 7100.0,
+      "north_vv_lt_m16db_m2": 11700.0
+    },
+    {
+      "year": 2018,
+      "n_scenes": 2,
+      "scene_dates": "2018-12-28;2018-12-23",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20181228T124618_20181228T124647_025226_02C9F3_rtc;S1A_IW_GRDH_1SDV_20181223T123813_20181223T123838_025153_02C738_rtc",
+      "sar_vv_lt_m16db_m2": 12200.0,
+      "sar_vh_lt_m22db_m2": 3000.0,
+      "south_vv_lt_m16db_m2": 100.0,
+      "north_vv_lt_m16db_m2": 12100.0
+    },
+    {
+      "year": 2019,
+      "n_scenes": 2,
+      "scene_dates": "2019-12-30;2019-12-26",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20191230T123820_20191230T123845_030578_0380AF_rtc;S1A_IW_GRDH_1SDV_20191226T003614_20191226T003639_030512_037E77_rtc",
+      "sar_vv_lt_m16db_m2": 12200.0,
+      "sar_vh_lt_m22db_m2": 3300.0,
+      "south_vv_lt_m16db_m2": 0.0,
+      "north_vv_lt_m16db_m2": 12100.0
+    },
+    {
+      "year": 2020,
+      "n_scenes": 2,
+      "scene_dates": "2020-12-29;2020-12-24",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20201229T124631_20201229T124700_035901_043469_rtc;S1A_IW_GRDH_1SDV_20201224T123826_20201224T123851_035828_0431B8_rtc",
+      "sar_vv_lt_m16db_m2": 10300.0,
+      "sar_vh_lt_m22db_m2": 1000.0,
+      "south_vv_lt_m16db_m2": 0.0,
+      "north_vv_lt_m16db_m2": 10300.0
+    },
+    {
+      "year": 2021,
+      "n_scenes": 2,
+      "scene_dates": "2021-12-31;2021-12-27",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20211231T123831_20211231T123856_041253_04E71A_rtc;S1A_IW_GRDH_1SDV_20211227T003632_20211227T003657_041187_04E4EF_rtc",
+      "sar_vv_lt_m16db_m2": 11800.0,
+      "sar_vh_lt_m22db_m2": 2500.0,
+      "south_vv_lt_m16db_m2": 2200.0,
+      "north_vv_lt_m16db_m2": 9600.0
+    },
+    {
+      "year": 2022,
+      "n_scenes": 2,
+      "scene_dates": "2022-12-31;2022-12-22",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20221231T124642_20221231T124711_046576_0594EA_rtc;S1A_IW_GRDH_1SDV_20221222T003641_20221222T003706_046437_059034_rtc",
+      "sar_vv_lt_m16db_m2": 24300.0,
+      "sar_vh_lt_m22db_m2": 13800.0,
+      "south_vv_lt_m16db_m2": 12500.0,
+      "north_vv_lt_m16db_m2": 11800.0
+    },
+    {
+      "year": 2023,
+      "n_scenes": 2,
+      "scene_dates": "2023-12-29;2023-12-26",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20231229T003646_20231229T003711_051862_0643F2_rtc;S1A_IW_GRDH_1SDV_20231226T124647_20231226T124716_051826_0642B6_rtc",
+      "sar_vv_lt_m16db_m2": 21500.0,
+      "sar_vh_lt_m22db_m2": 13400.0,
+      "south_vv_lt_m16db_m2": 9900.0,
+      "north_vv_lt_m16db_m2": 11500.0
+    },
+    {
+      "year": 2024,
+      "n_scenes": 2,
+      "scene_dates": "2024-12-27;2024-12-23",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20241227T123839_20241227T123904_057178_070808_rtc;S1A_IW_GRDH_1SDV_20241223T003641_20241223T003706_057112_070575_rtc",
+      "sar_vv_lt_m16db_m2": 20800.0,
+      "sar_vh_lt_m22db_m2": 2800.0,
+      "south_vv_lt_m16db_m2": 10000.0,
+      "north_vv_lt_m16db_m2": 10800.0
+    },
+    {
+      "year": 2025,
+      "n_scenes": 2,
+      "scene_dates": "2025-12-30;2025-12-27",
+      "scene_ids": "S1A_IW_GRDH_1SDV_20251230T003630_20251230T003655_062537_07D652_rtc;S1A_IW_GRDH_1SDV_20251227T124631_20251227T124700_062501_07D4FA_rtc",
+      "sar_vv_lt_m16db_m2": 23800.0,
+      "sar_vh_lt_m22db_m2": 9900.0,
+      "south_vv_lt_m16db_m2": 11600.0,
+      "north_vv_lt_m16db_m2": 12200.0
+    },
+    {
+      "year": 2026,
+      "n_scenes": 2,
+      "scene_dates": "2026-12-24;2026-12-12",
+      "scene_ids": "S1D_IW_GRDH_1SDV_20261224T123742_20261224T123811_006047_00BB43_rtc;S1D_IW_GRDH_1SDV_20261212T123743_20261212T123812_005872_00B52E_rtc",
+      "sar_vv_lt_m16db_m2": 21900.0,
+      "sar_vh_lt_m22db_m2": 2400.0,
+      "south_vv_lt_m16db_m2": 9200.0,
+      "north_vv_lt_m16db_m2": 12700.0
     }
   ]
 }

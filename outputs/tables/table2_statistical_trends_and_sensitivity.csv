@@ -1,0 +1,7 @@
+series,n,mk_s,mk_tau,z_original,p_original,lag1_acf,z_hamed_rao,p_hamed_rao,p_conservative,holm_adj_p,sig_after_holm
+"Post-Monsoon AWEI_sh (buf10, primary)",11,29,0.5273,2.1798,0.029273,0.4636,2.1798,0.029273,0.029273,0.11709,False
+Pre-Monsoon AWEI_sh (buf10),11,33,0.6,2.4912,0.012731,0.1164,2.4912,0.012731,0.012731,0.063657,False
+South Compartment Post-Monsoon,11,20,0.3636,1.4959,0.13469,0.4658,1.4959,0.13469,0.13469,0.13469,False
+North Compartment Post-Monsoon,11,41,0.7455,3.133,0.00173,0.3028,3.133,0.00173,0.00173,0.01038,True
+Riparian 250m Mean NDBI,11,-25,-0.4545,-1.8684,0.061707,-0.4566,-1.8684,0.061707,0.061707,0.12888,False
+Riparian 250m Mean NDVI,11,27,0.4909,2.0241,0.04296,-0.1416,2.0241,0.04296,0.04296,0.12888,False

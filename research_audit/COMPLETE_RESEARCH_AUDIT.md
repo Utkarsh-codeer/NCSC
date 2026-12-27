@@ -1,41 +1,43 @@
 # JalDrishti — Complete Single-File Audit & Research Reference (`COMPLETE_RESEARCH_AUDIT.md`)
 
-**Repository:** `/Users/anika/Downloads/Utkarsh/NCSC` (JalDrishti v2.1.0)  
-**Study Site:** Moti Jheel Twin Reservoirs, Kanpur Nagar, Uttar Pradesh, India ($26.4761^\circ\text{N}, 80.3141^\circ\text{E}$; `EPSG:32644`)  
-**OSM Mapped Capacity:** `way 33099232` South (`26,527.6 m²`) + `way 33099233` North (`27,893.3 m²`) = `54,420.95 m²` (`5.442 ha`).
+**Repository:** `/Users/anika/Downloads/Utkarsh/NCSC` (`JalDrishti v2.1.0`)  
+**Study Site:** Moti Jheel Twin Reservoirs, Kanpur Nagar, Uttar Pradesh, India (`26.4761°N, 80.3141°E`; `EPSG:32644`)  
+**OSM Mapped Basin Footprint (NOT Capacity):** `way 33099232` South (`26,527.62 m²`) + `way 33099233` North (`27,893.33 m²`) = `54,420.95 m²` (`5.442 ha`).
 
 ---
 
-## 1. End-to-End Pipeline & Implemented Capabilities
+## 1. End-to-End Capabilities & Module A–M Status
 
-| Component | Status | Implementation & Verification |
+| Component | Classification | Verified Evidence |
 | :--- | :--- | :--- |
-| Config & Parameters | `IMPLEMENTED AND VERIFIED` | `config.yaml`, `jaldrishti/config.py` |
-| OSM Twin-Basin Vector Boundary | `IMPLEMENTED AND VERIFIED` | `fetch_lake_boundary_osm.py` $\to$ GeoJSON + dual-track GPX |
-| Sentinel-2 L2A Seasonal Composites | `IMPLEMENTED AND VERIFIED` | `fetch_real_water_areas.py`: 22 seasonal median composites (MAM & OND, 2016–2026), PB>=04.00 `-0.1` harmonized, `SCL` masked, clipped to OSM basin + 10m buffer & 250m riparian ring |
-| Spectral Indices | `IMPLEMENTED AND VERIFIED` | `AWEI_sh`, `MNDWI`, `NDWI`, `NDVI`, `NDBI` (`jaldrishti/preprocessing/spectral_indices.py`) |
-| Cross-Sensor Reference | `IMPLEMENTED AND VERIFIED` | JRC GSW (`23,200 m²` extent) + Landsat C2 L2 (2022–2026) |
-| NASA POWER Meteorology | `IMPLEMENTED AND VERIFIED` | `fetch_real_rainfall.py`: `PRECTOTCORR`, `T2M`, `T2M_MAX`, `T2M_MIN`, `RH2M` (all 11 years 2016–2026 measured) |
-| Trend & Change-Point Statistics | `IMPLEMENTED AND VERIFIED` | Original MK, Hamed-Rao (1998) Modified MK, Seasonal MK, Sen's Slope, Pettitt (1979) Change-Point (`jaldrishti/statistics/`) |
-| Climate Regression & Projections | `IMPLEMENTED AND VERIFIED` | Pairwise correlations, multiple OLS (`Rain + Temp + RH`), basin-bounded projections with 95% CIs |
-| ML & CV Evaluation | `IMPLEMENTED AND VERIFIED` (proxy ref) | `evaluate_ml_models.py`: 6-band RF temporal holdout & real Moti Jheel RGB `YOLOv8s-Seg` inference |
-| Automated Tests | `IMPLEMENTED AND VERIFIED` | `pytest tests/ -v` $\to$ **24/24 passed** in 2.65 s |
-| Field DGPS / Bathymetry / Primary IKS | `NOT FOUND` | Requires on-site fieldwork; template interviews explicitly excluded |
+| Config, Locks & Provenance (`A`) | `IMPLEMENTED AND VERIFIED` | `config.yaml`, `requirements.lock.txt`, `run_pipeline.py`, `run_manifest.json` |
+| Spatial Topology & Disjoint Masks (`B`) | `IMPLEMENTED AND VERIFIED` | `jaldrishti/spatial.py`; `0.0 m²` overlap; `buf10` (`710 px`) disjoint from `ring` (`5,133 px`) |
+| Sentinel-2 Harmonization & `SCL` (`C–D`) | `IMPLEMENTED AND VERIFIED` | `418` STAC candidates audited; `44` distinct dates accepted; PB `>= 04.00` `-0.1` offset; RSS/bound edge unc. |
+| Cross-Sensor Suite (`J`) | `IMPLEMENTED AND VERIFIED` | JRC GSW (`1984–2020`), WorldCover (`2020–2021`), IO LULC (`2017–2023`), Landsat 8/9 (`2022–2026`, no `LE07`), S1 SAR RTC (`2016–2026`) |
+| Non-Circular RF & YOLO Audit (`E, I`) | `IMPLEMENTED BUT UNVALIDATED` (EO proxy) / `DEMOTED` | RF trained WorldCover 2020 -> 2021 (`IoU=0.5620, Kappa=0.7067`); YOLO demoted (`Recall=0.2837, IoU=0.2750`) |
+| Independent Reference Protocol (`F`) | `PARTIALLY IMPLEMENTED` | `300`-pt stratified design (`stratified_reference_protocol.csv`) ready for blind analyst labeling |
+| Non-Parametric Stats & Holm (`G`) | `IMPLEMENTED AND VERIFIED` | MK, Hamed-Rao (deflation safeguard), Seasonal MK, Sen + 95% CI, Pettitt, Holm-Bonferroni, 8-variant sensitivity |
+| NASA POWER Climate OLS (`H`) | `IMPLEMENTED AND VERIFIED` | `PRECTOTCORR` (`JJAS`, `JAS`, `ON`, `HydroYr`), `T2M`, `RH2M`; VIF, Durbin-Watson, Shapiro-Wilk (`n=11`) |
+| Clean Claims, Tables, Figs & Docs (`K–M`) | `IMPLEMENTED AND VERIFIED` | Forecasts & fake IKS removed; 8 PNG+PDF figures; Module M docs in `docs/` |
+| Automated QA Suite (`T1–T10`) | `IMPLEMENTED AND VERIFIED` | **`pytest tests/ -v` $\to$ 32/32 passed** |
+| Field DGPS, Bathymetry & VHR Labels | `NOT FOUND` | Disclosed in `outputs/reports/limitations_register.json` (`LIM-01`, `LIM-02`) |
 
 ---
 
-## 2. Verified Empirical Results (`outputs/reports/REAL_DATA_ANALYSIS.json`)
+## 2. Headline Verified Results (`outputs/reports/REAL_DATA_ANALYSIS.json`, `ML_AND_VALIDATION_AUDIT.json`)
 
-- **Post-Monsoon `AWEI_sh` (`buf10`, 2016–2026):** `21,300` (2016), `23,500` (2017), `26,800` (2018), `25,000` (2019), `21,500` (2020), `23,300` (2021), `42,300` (2022), `47,400` (2023), `47,800` (2024), `46,300` (2025), `42,200 m²` (2026).
-- **Pre-Monsoon `AWEI_sh` (`buf10`, 2016–2026):** `16,900` (2016), `9,500` (2017), `18,900` (2018), `21,100` (2019), `20,800` (2020), `18,700` (2021), `16,900` (2022), `38,100` (2023), `39,500` (2024), `42,500` (2025), `34,600 m²` (2026).
-- **Compartment Mechanics:** The South compartment (`way 33099232`) dried to `0 m²` during 2019–2021 post-monsoon (and all 2016–2022 pre-monsoon seasons), then refilled in late 2022 (`19,300–23,300 m²`), driving the **Pettitt step-change at 2022** ($K_T = 30.0, p = 0.0485$; mean `23,567` $\to$ `45,200 m²`).
-- **Trend Tests:** Post-Monsoon Hamed-Rao $Z^* = +2.1798$ ($p^* = 0.0293$); Pre-Monsoon $Z^* = +2.2645$ ($p^* = 0.0235$); **Seasonal MK $Z = +3.1976$ ($p = 0.00139$, Seasonal Sen $= +2,781.7\text{ m}^2/\text{yr}$)**.
-- **Climate Attribution:** JJAS rainfall $r = -0.0600$ ($p = 0.8610$); multiple climate OLS (`Rain + Temp + RH`) $R^2 = 0.3603, F p = 0.3435$ (not significant).
-- **ML Benchmark (`outputs/reports/ML_EVALUATION.json`):** Non-circular 6-band RF holdout (2022–2026) achieved `IoU = 0.7905, F1 = 0.8830, Kappa = 0.8740`; `YOLOv8s-Seg` on real Moti Jheel RGB achieved `Precision = 0.8783, Recall = 0.2790, F1 = 0.4235, IoU = 0.2686, Kappa = 0.4101` (0 detections in 8/11 years).
+- **Post-Monsoon `AWEI_sh` (`buf10`, `2016–2026`):** `21,300` (`2016`), `23,500` (`2017`), `24,900` (`2018`), `23,900` (`2019`), `23,400` (`2020`), `23,300` (`2021`), **`41,600`** (`2022`), `47,400` (`2023`), **`47,800`** (`2024`), `46,600` (`2025`), `44,000 m²` (`2026`) — all with RSS edge error `±403` to `±572 m²`.
+- **South vs. North Asymmetry (`OND`):** South held `0 m²` open water in `2019–2021` (`0–2,200 m²` in S1 SAR `VV < -16 dB`), then refilled sharply to `18,100 m²` in `2022` and `19,600–23,300 m²` in `2023–2026` (`9,200–12,500 m²` S1 SAR), while North stayed persistent (`21,500–24,100 m²` from `2017–2026`, `Holm p = 0.01038`).
+- **Trends & Regime Shift:**
+  - **Seasonal MK (`n = 22`):** $Z = +3.358, p = 0.000785$, Seasonal Sen `= +2,841.3 m²/yr`.
+  - **Post-Monsoon MK / Sen:** $Z = +2.180, p = 0.02927$, `Holm p = 0.11709`, Sen `= +2,871.4 m²/yr` [`95% CI: +400.0 to +4,175.0`]. Across all 8 sensitivity variants, Sen stays `+2,800` to `+3,175 m²/yr`.
+  - **Pettitt Step-Change (`OND`):** **2022** ($K = 30.0, p = 0.0485$), pre-regime mean `23,383.3` $\to$ post-regime mean `45,480.0 m²` (`+94.5%`).
+- **Meteorological Non-Association:** `JJAS` $r = -0.0743$ ($p = 0.828$), `ON` $r = +0.1888$ ($p = 0.578$), 4-predictor OLS `R² = 0.3895, Adj R² = -0.0174, F p = 0.4933`.
+- **Cross-Product Corroboration (`IO Annual LULC 2017–2023`):** `AWEI_sh (buf10)` `Acc = 98.49%`, `F1 = 0.8630`, `IoU = 0.7591`, `Kappa = 0.8551` (outperforming WorldCover-trained RF `IoU = 0.7127` and exploratory YOLOv8s-Seg `IoU = 0.2750`).
 
 ---
 
-## 3. Remaining Prerequisites for Peer-Reviewed Submission
-1. On-site DGPS waterline perimeter walk and bathymetric depth survey.
-2. Independent high-resolution reference labeling (confusion matrix against sub-meter imagery).
-3. Genuine IRB-approved community/stakeholder interviews if social claims are included (or omit social claims).
+## 3. Prerequisites Before Journal Submission
+1. Blind human VHR labeling (`n = 300`) of `data/validation/stratified_reference_protocol.csv`.
+2. Contemporary in-situ DGPS waterline survey & depth/water-quality checks.
+3. Municipal hydrological logs if attributing operational causality to the 2022 refill.

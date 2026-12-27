@@ -1,0 +1,99 @@
+{
+  "run_id": "20261227T183321Z",
+  "generated_at_utc": "2026-12-27T18:34:10.109700+00:00",
+  "pipeline_status": "SUCCESS",
+  "git": {
+    "commit": "433b1c87ee354c3d008462ed80e27e0f4edddd0e",
+    "branch": "main",
+    "dirty_working_tree": true
+  },
+  "config_file": "/Users/anika/Downloads/Utkarsh/NCSC/config.yaml",
+  "config_sha256": "6407b30f6fa15bf9bcd22ada02922d130a82b570e7b474bf2bf0dbe93075d65c",
+  "environment": {
+    "python": "3.11.3",
+    "platform": "macOS-13.7.7-x86_64-i386-64bit",
+    "numpy": "1.26.4",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.2"
+  },
+  "steps": [
+    {
+      "stage": "evaluate_ml_and_validation",
+      "command": [
+        "/Users/anika/Downloads/Utkarsh/NCSC/venv/bin/python",
+        "evaluate_ml_models.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 20.24
+    },
+    {
+      "stage": "run_statistical_analysis",
+      "command": [
+        "/Users/anika/Downloads/Utkarsh/NCSC/venv/bin/python",
+        "run_real_data_analysis.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.42
+    },
+    {
+      "stage": "generate_cartographic_figures",
+      "command": [
+        "/Users/anika/Downloads/Utkarsh/NCSC/venv/bin/python",
+        "generate_scientific_charts.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 18.07
+    },
+    {
+      "stage": "run_verification_tests",
+      "command": [
+        "/Users/anika/Downloads/Utkarsh/NCSC/venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.56
+    }
+  ],
+  "input_checksums_sha256": {
+    "data/ground_truth/moti_jheel_osm_boundary.geojson": "e884668ca2e5602a4a10598a7b65de50183dbf1f36f05bec6664c9466f893b8a",
+    "data/ground_truth/moti_jheel_osm_data.json": "dab1f2ed7e9766e7b529b6a152e2cf8d75cc269cefc14b7130d023bc4036a334",
+    "data/interim/sentinel2_acquisition_inventory.json": "800139718a3e07db10f1412d8b38968843460ad38aa415d5ff7bfffd7fc170e1",
+    "data/processed/cross_sensor_validation.json": "fe3e8a17e51825d5397bbefe7645689267a3f6ac728da36aafe65d10ab0ec681",
+    "data/processed/independent_reference_layers.npz": "57fbe27096aa22d4b30ce15cec79a0e0f0c2da475ee97cca6f628ae754b758a1",
+    "data/processed/moti_jheel_seasonal_composites.npz": "64a6b32dc0486edada3a4bffd7063fa451126f83bae86dbeb985bc12004daf6a",
+    "data/raw/kanpur_real_monsoon_rainfall.csv": "f60f876e0b608e47063dba4bfd1c69d6f3b6be3c33597659d95ea63543d9135b",
+    "data/raw/moti_jheel_real_areas.csv": "60acbff0806a613c1f5e09548bac76c6bf46a04dd1a5fc77ed35fb9a98d3c46c"
+  },
+  "output_checksums_sha256": {
+    "data/validation/stratified_reference_protocol.csv": "9be4e4da282aa125b42fa237c5081a3e7e6376cd24f33d52e7c8f34b2e27956d",
+    "data/validation/stratified_reference_protocol.geojson": "08dc87946e7cf3d6f8972665afb89733cd32a872d7110f8a99b0ebe8fe984571",
+    "outputs/figures/fig01_study_area_spatial_masks.pdf": "c7f907e16532a42e9c8988bc2c06d256508cb1a9fe87f9c3157cb60427d12a50",
+    "outputs/figures/fig01_study_area_spatial_masks.png": "bdbd66e9ac306c659720dcca71c8c7ea40d4d48a1981ecd0fd8e2e1fbecf4b36",
+    "outputs/figures/fig02_preprocessing_qc_maps.pdf": "0ad050fa0086de00218a702c43a759b692f9a2b17c60bcc637db2c39bde7e290",
+    "outputs/figures/fig02_preprocessing_qc_maps.png": "3c1c248ad9e59426f002956bfcfc48efed378e6f660ca575b4d2e9ff80665944",
+    "outputs/figures/fig03_classification_and_index_comparison.pdf": "6b0d4d0cccbc4d820ac2a9783702cb8905bf8d7acd552c965e6e542f70ffabc9",
+    "outputs/figures/fig03_classification_and_index_comparison.png": "b6f6e9907f2fb278b701512f0be586b39c813775f77ad5e2456f705855e8f673",
+    "outputs/figures/fig04_uncertainty_and_threshold_sensitivity.pdf": "a256cb08704c407c5f8cc40050108e6988938327f7cb89792ef47e99a06ea0dc",
+    "outputs/figures/fig04_uncertainty_and_threshold_sensitivity.png": "e82bec1d336252aed022063e6f51ce43a4dd9e26d535a5830ffa8b3a37158014",
+    "outputs/figures/fig05_seasonal_and_compartment_trends.pdf": "a8eebdb58653713ed4d148571e1329618435acf4ad6785bb312bf5e621e15a45",
+    "outputs/figures/fig05_seasonal_and_compartment_trends.png": "41c11173214fcf981c9c241c64e547306c8cb863f91eb33b83f79d2a3b1c008d",
+    "outputs/figures/fig06_statistical_diagnostics_and_pettitt.pdf": "42698dc479b21b55c4bf0cabac43a4c0ae31a25386a0b2de788b58324a616582",
+    "outputs/figures/fig06_statistical_diagnostics_and_pettitt.png": "bb7615b0b35e6ec3dca5c09ae2b974d9ce655dc91c4a358156f424e1f7751f9c",
+    "outputs/figures/fig07_cross_sensor_and_sar_corroboration.pdf": "815d29ec5387b2744f5a78918285722ea390460b385772187f9b97567582be19",
+    "outputs/figures/fig07_cross_sensor_and_sar_corroboration.png": "e2443221e692df851868c8ee82c48db6d4fd50824d81b8bb22ecaf841748e7a7",
+    "outputs/figures/fig08_climate_coupling_and_diagnostics.pdf": "98ba4e955a27a3f62f238106bd6ed8f03d4347b5907ffc7cc6475a9e64f2bc78",
+    "outputs/figures/fig08_climate_coupling_and_diagnostics.png": "fd287ec752e540317681812e48fee27e9de095f98cd529006d88ad3d1b3105cf",
+    "outputs/reports/ML_AND_VALIDATION_AUDIT.json": "38b396d241c7ffe2a905781c803530d2e77707c0cb3552ae0d577c40183551b7",
+    "outputs/reports/REAL_DATA_ANALYSIS.json": "0ca5bc2d1181c977b1e2f11138e43e2f1b63b3b1dbd03c1b7a7fe5f18fca7aed",
+    "outputs/reports/limitations_register.json": "9d8a12bb0ca257f826c3bc020b76d188922f3c1384ac1b79ca792a34468143b8",
+    "outputs/tables/PUBLICATION_TABLES.md": "944080c2211a9f3e36bd5610bce8f9660d4f81cb021af6a3ee598b8fd6a77dfa",
+    "outputs/tables/table1_annual_seasonal_water_areas.csv": "a0d0d03001d37c464468ecd7a8b1d6815de4b52719e0f2cd411949de7df9d02a",
+    "outputs/tables/table2_statistical_trends_and_sensitivity.csv": "00c28d7c979c96a1a9217a2f6e6e5e951e2e8a524c01dc02c8cc572c16b6699e"
+  }
+}

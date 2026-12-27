@@ -4,6 +4,7 @@ and meteorological correlation.
 """
 
 from .mann_kendall import (
+    apply_holm_bonferroni,
     compute_mann_kendall_test,
     compute_modified_mann_kendall_hamed_rao,
     compute_seasonal_mann_kendall,
@@ -17,6 +18,7 @@ from .change_point import compute_pettitt_test
 from .future_projections import compute_future_projections
 
 __all__ = [
+    "apply_holm_bonferroni",
     "compute_mann_kendall_test",
     "compute_modified_mann_kendall_hamed_rao",
     "compute_seasonal_mann_kendall",

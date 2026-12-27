@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-12-27T18:33:45.183954+00:00",
+  "limitations": [
+    {
+      "id": "LIM-01",
+      "category": "Field Validation",
+      "severity": "Critical",
+      "description": "No retrospective 2016\u20132026 in-situ DGPS perimeter walks, bathymetric depth soundings, or field water-quality measurements exist."
+    },
+    {
+      "id": "LIM-02",
+      "category": "Reference Labels",
+      "severity": "Critical",
+      "description": "No manually photo-interpreted sub-meter commercial imagery labels exist yet; validation points (n=300) are generated and cross-product comparisons use ESA WorldCover, IO LULC, and Sentinel-1 SAR."
+    },
+    {
+      "id": "LIM-03",
+      "category": "Spatial Resolution",
+      "severity": "Moderate",
+      "description": "Sentinel-2 10 m pixels (20 m SWIR upsampled to 10 m) introduce mixed-pixel boundary uncertainty along the narrow reservoir shoreline (~105 m width)."
+    },
+    {
+      "id": "LIM-04",
+      "category": "Boundary Definition",
+      "severity": "Moderate",
+      "description": "Spatial boundaries rely on OpenStreetMap vectors (ways 33099232, 33099233; ODbL), representing mapped basin footprint rather than bathymetric volume or legal cadastral limits."
+    },
+    {
+      "id": "LIM-05",
+      "category": "Sample Size & Power",
+      "severity": "Moderate",
+      "description": "Eleven annual seasons (n=11) provide limited power for multivariate climate regression (df_resid=7) and small-sample autocorrelation adjustments (Hamed-Rao lag-2 deflation on riparian NDVI)."
+    },
+    {
+      "id": "LIM-06",
+      "category": "Causal Attribution",
+      "severity": "Critical",
+      "description": "Weak meteorological correlation does not by itself prove specific human management or encroachment mechanisms without documented engineering/municipal records."
+    },
+    {
+      "id": "LIM-07",
+      "category": "Meteorological Scale",
+      "severity": "Minor",
+      "description": "NASA POWER MERRA-2 reanalysis (~0.5 deg x 0.625 deg) reflects regional Kanpur meteorology rather than localized micro-catchment rain gauges."
+    },
+    {
+      "id": "LIM-08",
+      "category": "Social Data Excluded",
+      "severity": "Resolved by Exclusion",
+      "description": "Template community interview logs (data/interviews/iks_interviews.csv) lack verifiable consent/transcripts and are excluded from all analyses."
+    }
+  ]
+}

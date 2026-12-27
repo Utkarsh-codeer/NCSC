@@ -36,7 +36,7 @@ class TestStatistics(unittest.TestCase):
         res = compute_sens_slope(areas, time_intervals=years, baseline_area=1000.0)
 
         self.assertTrue(math.isclose(res["sens_slope"], -10.0, rel_tol=1e-3))
-        self.assertTrue(math.isclose(res["annual_loss_pct"], -1.0, rel_tol=1e-3))
+        self.assertTrue(math.isclose(res["annual_change_pct"], -1.0, rel_tol=1e-3))
 
     def test_rainfall_correlation_decoupling(self):
         water = [100.0, 90.0, 80.0, 70.0, 60.0, 50.0, 40.0, 30.0]
